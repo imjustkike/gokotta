@@ -1,0 +1,108 @@
+{
+  "app": {
+    "name": "Gökotta",
+    "subtitle": "Sandbox de Costes de Arquitectura"
+  },
+  "topbar": {
+    "preset": "Preset de Arquitectura",
+    "mau": "Usuarios Activos Mensuales (MAU)",
+    "cacheHitRate": "Tasa de Caché",
+    "estimatedMonthly": "Factura Mensual Est.",
+    "arpu": "Coste / MAU",
+    "theme": "Tema",
+    "language": "Idioma"
+  },
+  "presets": {
+    "rideHailing": {
+      "name": "App Ride-Hailing / Delivery",
+      "description": "Firestore + Cloud Run + Google Maps Places + Stripe + FCM"
+    },
+    "saasAi": {
+      "name": "SaaS B2B con Agentes IA",
+      "description": "Vercel + Supabase Postgres + Gemini Flash + GPT-4o + Resend"
+    },
+    "serverlessApi": {
+      "name": "API Serverless High-Traffic",
+      "description": "AWS API Gateway + Lambda + S3 + DynamoDB"
+    }
+  },
+  "catalog": {
+    "title": "Catálogo de Servicios",
+    "searchPlaceholder": "Buscar servicios o proveedores...",
+    "allCategories": "Todas las categorías",
+    "allProviders": "Todos los proveedores",
+    "freeTier": "Capa Gratuita",
+    "per": "por",
+    "dragHint": "Arrastra al lienzo o pulsa +",
+    "addNode": "Añadir al lienzo",
+    "empty": "Ningún servicio coincide con el filtro.",
+    "categories": {
+      "compute": "Cómputo",
+      "database": "Base de Datos",
+      "maps_geo": "Mapas y Geo",
+      "ai_llm": "IA y LLMs",
+      "payments": "Pagos",
+      "messaging": "Mensajería"
+    }
+  },
+  "canvas": {
+    "bottleneck": "Cost Bottleneck",
+    "monthlyVolume": "Vol. Mensual",
+    "monthlyCost": "Coste Mensual",
+    "budgetShare": "% Presupuesto",
+    "emptyHint": "Arrastra servicios desde el catálogo izquierdo al lienzo.",
+    "inspector": {
+      "title": "Configuración del Nodo",
+      "customLabel": "Etiqueta Personalizada",
+      "customLabelPlaceholder": "ej. Réplica de Lectura Principal",
+      "opsMultiplier": "Ops / Sesión",
+      "bypassCache": "Ignorar Caché Global",
+      "bypassCacheHint": "Ignora el Cache Hit Rate (ej. pagos, webhooks)",
+      "deleteNode": "Eliminar Nodo",
+      "close": "Cerrar"
+    }
+  },
+  "projection": {
+    "title": "Proyección de Escala",
+    "subtitle": "Coste mensual proyectado por tramos de MAU",
+    "mauLabel": "MAU",
+    "costLabel": "Factura Mensual",
+    "exportMarkdown": "Exportar Markdown",
+    "copied": "¡Copiado al portapapeles!",
+    "breakdownTitle": "Desglose de Costes",
+    "markdown": {
+      "title": "Estimación de Costes de Arquitectura",
+      "service": "Servicio",
+      "provider": "Proveedor",
+      "volume": "Volumen Mensual",
+      "cost": "Coste Mensual",
+      "share": "Porcentaje",
+      "total": "Factura Mensual Estimada Total"
+    }
+  },
+  "theme": {
+    "title": "Temas",
+    "builtIn": "Temas Integrados",
+    "custom": "Tema Personalizado",
+    "customize": "Personalizar Colores",
+    "resetCustom": "Restablecer",
+    "applyCustom": "Aplicar Tema",
+    "presets": {
+      "light": "Daylight",
+      "dark": "Obsidian",
+      "nord": "Nordic Dusk",
+      "emerald": "Forest Terminal"
+    },
+    "tokens": {
+      "bgCanvas": "Fondo del Lienzo",
+      "bgSurface": "Superficie / Panel",
+      "bgElevated": "Tarjeta Elevada",
+      "textPrimary": "Texto Principal",
+      "textMuted": "Texto Secundario",
+      "border": "Borde",
+      "accent": "Acento",
+      "danger": "Cuello de Botella / Peligro",
+      "warning": "Advertencia"
+    }
+  }
+}

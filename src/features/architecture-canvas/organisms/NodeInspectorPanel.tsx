@@ -1,0 +1,108 @@
+import { Trash2, X } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import { useSimulationStore } from '@/features/cost-simulation/store/useSimulationStore';
+import { Button } from '@/shared/ui/atoms/Button';
+import { Card } from '@/shared/ui/atoms/Card';
+import { Input } from '@/shared/ui/atoms/Input';
+
+export function NodeInspectorPanel() {
+  const { t } = useTranslation();
+  const selectedNodeId = useSimulationStore((s) => s.selectedNodeId);
+  const nodes = useSimulationStore((s) => s.nodes);
+  const catalog = useSimulationStore((s) => s.catalog);
+  const updateNodeConfig = useSimulationStore((s) => s.updateNodeConfig);
+  const removeNode = useSimulationStore((s) => s.removeNode);
+  const setSelectedNodeId = useSimulationStore((s) => s.setSelectedNodeId);
+
+  if (!selectedNodeId) return null;
+
+  const node = nodes.find((n) => n.id === selectedNodeId);
+  if (!node) return null;
+
+  const catalogItem = catalog.find((c) => c.id === node.data.config.catalogId);
+
+  return (
+    <Card className="absolute bottom-4 left-4 z-20 w-80 p-3.5 shadow-2xl">
+      <div className="mb-3 flex items-center justify-between border-b border-[var(--border-color)] pb-2">
+        <div className="min-w-0">
+          <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]">
+            {t('canvas.inspector.title')}
+          </h3>
+          <p className="text-[11px] text-[var(--text-muted)] truncate">
+            {catalogItem?.name ?? node.data.config.catalogId}
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => setSelectedNodeId(null)}
+          aria-label={t('canvas.inspector.close')}
+          className="rounded p-1 text-[var(--text-muted)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)] cursor-pointer"
+        >
+          <X className="h-4 w-4" />
+        </button>
+      </div>
+
+      <div className="space-y-3">
+        <div>
+          <label className="mb-1 block text-xs font-medium text-[var(--text-muted)]">
+            {t('canvas.inspector.customLabel')}
+          </label>
+          <Input
+            value={node.data.config.customLabel ?? ''}
+            placeholder={t('canvas.inspector.customLabelPlaceholder')}
+            onChange={(e) =>
+              updateNodeConfig(node.id, { customLabel: e.target.value })
+            }
+          />
+        </div>
+
+        <div>
+          <label className="mb-1 block text-xs font-medium text-[var(--text-muted)]">
+            {t('canvas.inspector.opsMultiplier')}
+          </label>
+          <Input
+            type="number"
+            min={0}
+            step={0.5}
+            value={node.data.config.opsMultiplier}
+            onChange={(e) => {
+              const parsed = Number(e.target.value);
+              if (!Number.isNaN(parsed) && parsed >= 0) {
+                updateNodeConfig(node.id, { opsMultiplier: parsed });
+              }
+            }}
+          />
+        </div>
+
+        <label className="flex items-start gap-2 rounded-md border border-[var(--border-color)] bg-[var(--bg-elevated)] p-2 cursor-pointer">
+          <input
+            type="checkbox"
+            checked={node.data.config.bypassCache}
+            onChange={(e) =>
+              updateNodeConfig(node.id, { bypassCache: e.target.checked })
+            }
+            className="mt-0.5 accent-[var(--accent)]"
+          />
+          <div>
+            <div className="text-xs font-medium text-[var(--text-primary)]">
+              {t('canvas.inspector.bypassCache')}
+            </div>
+            <div className="text-[10px] text-[var(--text-muted)]">
+              {t('canvas.inspector.bypassCacheHint')}
+            </div>
+          </div>
+        </label>
+
+        <Button
+          variant="danger"
+          size="sm"
+          className="w-full"
+          onClick={() => removeNode(node.id)}
+        >
+          <Trash2 className="h-3.5 w-3.5" />
+          {t('canvas.inspector.deleteNode')}
+        </Button>
+      </div>
+    </Card>
+  );
+}

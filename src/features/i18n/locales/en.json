@@ -1,0 +1,108 @@
+{
+  "app": {
+    "name": "Gökotta",
+    "subtitle": "Architecture Cost Sandbox"
+  },
+  "topbar": {
+    "preset": "Architecture Preset",
+    "mau": "Monthly Active Users (MAU)",
+    "cacheHitRate": "Cache Hit Rate",
+    "estimatedMonthly": "Est. Monthly Bill",
+    "arpu": "Cost / MAU",
+    "theme": "Theme",
+    "language": "Language"
+  },
+  "presets": {
+    "rideHailing": {
+      "name": "Ride-Hailing / Delivery App",
+      "description": "Firestore + Cloud Run + Google Maps Places + Stripe + FCM"
+    },
+    "saasAi": {
+      "name": "B2B SaaS with AI Agents",
+      "description": "Vercel + Supabase Postgres + Gemini Flash + GPT-4o + Resend"
+    },
+    "serverlessApi": {
+      "name": "High-Traffic Serverless API",
+      "description": "AWS API Gateway + Lambda + S3 + DynamoDB"
+    }
+  },
+  "catalog": {
+    "title": "Service Catalog",
+    "searchPlaceholder": "Search services or providers...",
+    "allCategories": "All Categories",
+    "allProviders": "All Providers",
+    "freeTier": "Free Tier",
+    "per": "per",
+    "dragHint": "Drag onto canvas or click +",
+    "addNode": "Add to canvas",
+    "empty": "No services match your filter.",
+    "categories": {
+      "compute": "Compute",
+      "database": "Database",
+      "maps_geo": "Maps & Geo",
+      "ai_llm": "AI & LLMs",
+      "payments": "Payments",
+      "messaging": "Messaging"
+    }
+  },
+  "canvas": {
+    "bottleneck": "Cost Bottleneck",
+    "monthlyVolume": "Monthly Vol.",
+    "monthlyCost": "Monthly Cost",
+    "budgetShare": "Budget Share",
+    "emptyHint": "Drag services from the left catalog onto the canvas.",
+    "inspector": {
+      "title": "Node Configuration",
+      "customLabel": "Custom Label",
+      "customLabelPlaceholder": "e.g. Primary Read Replica",
+      "opsMultiplier": "Ops / Session",
+      "bypassCache": "Bypass Global Cache",
+      "bypassCacheHint": "Ignore Cache Hit Rate (e.g. payments, webhooks)",
+      "deleteNode": "Remove Node",
+      "close": "Close"
+    }
+  },
+  "projection": {
+    "title": "Scale Projection",
+    "subtitle": "Projected monthly cost across MAU checkpoints",
+    "mauLabel": "MAU",
+    "costLabel": "Monthly Bill",
+    "exportMarkdown": "Export Markdown",
+    "copied": "Copied to clipboard!",
+    "breakdownTitle": "Cost Breakdown",
+    "markdown": {
+      "title": "Architecture Cost Estimate",
+      "service": "Service",
+      "provider": "Provider",
+      "volume": "Monthly Volume",
+      "cost": "Monthly Cost",
+      "share": "Share",
+      "total": "Total Estimated Monthly Bill"
+    }
+  },
+  "theme": {
+    "title": "Themes",
+    "builtIn": "Built-in Themes",
+    "custom": "Custom Theme",
+    "customize": "Customize Colors",
+    "resetCustom": "Reset Custom",
+    "applyCustom": "Apply Custom Theme",
+    "presets": {
+      "light": "Daylight",
+      "dark": "Obsidian",
+      "nord": "Nordic Dusk",
+      "emerald": "Forest Terminal"
+    },
+    "tokens": {
+      "bgCanvas": "Canvas Background",
+      "bgSurface": "Surface / Panel",
+      "bgElevated": "Elevated Card",
+      "textPrimary": "Primary Text",
+      "textMuted": "Muted Text",
+      "border": "Border",
+      "accent": "Accent",
+      "danger": "Bottleneck / Danger",
+      "warning": "Warning"
+    }
+  }
+}
