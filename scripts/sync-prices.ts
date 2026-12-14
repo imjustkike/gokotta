@@ -14,10 +14,12 @@ const ServiceCatalogItemSchema = z.object({
   category: z.enum([
     'compute',
     'database',
-    'maps_geo',
+    'cache_storage',
     'ai_llm',
+    'maps_geo',
     'payments',
     'messaging',
+    'auth_observability',
   ]),
   unitName: z.string().min(1),
   unitSize: z.number().positive(),
@@ -95,12 +97,32 @@ async function fetchLiteLlmPrices(): Promise<
         keys: ['gemini/gemini-2.5-flash', 'gemini/gemini-2.0-flash', 'gemini/gemini-1.5-flash'],
       },
       {
+        catalogId: 'llm-gemini-pro',
+        keys: ['gemini/gemini-2.5-pro', 'gemini/gemini-1.5-pro'],
+      },
+      {
         catalogId: 'llm-gpt-4o',
         keys: ['gpt-4o', 'openai/gpt-4o'],
       },
       {
+        catalogId: 'llm-gpt-4o-mini',
+        keys: ['gpt-4o-mini', 'openai/gpt-4o-mini'],
+      },
+      {
         catalogId: 'llm-claude-sonnet',
         keys: ['claude-3-7-sonnet-latest', 'claude-3-5-sonnet-latest', 'anthropic/claude-3-5-sonnet'],
+      },
+      {
+        catalogId: 'llm-claude-haiku',
+        keys: ['claude-3-5-haiku-latest', 'anthropic/claude-3-5-haiku'],
+      },
+      {
+        catalogId: 'llm-llama-70b',
+        keys: ['groq/llama-3.3-70b-versatile', 'together_ai/meta-llama/Llama-3.3-70B-Instruct-Turbo'],
+      },
+      {
+        catalogId: 'openai-embeddings',
+        keys: ['text-embedding-3-small', 'openai/text-embedding-3-small'],
       },
     ];
 

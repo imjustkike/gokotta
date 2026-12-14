@@ -132,11 +132,19 @@
     "preset": "Architecture Preset",
     "mau": "Active Users (MAU)",
     "cacheHitRate": "Cache Hit Rate",
-    "estimatedMonthly": "Est. Monthly Bill",
-    "arpu": "Cost / MAU",
+    "estimatedMonthly": "Est. / mo",
+    "arpu": "/ MAU",
     "theme": "Theme",
     "language": "Language",
-    "controls": "Controls"
+    "controls": "Simulate",
+    "assumptions": "Assumptions",
+    "sessionsPerUser": "Sessions / User / Mo",
+    "avgTicket": "Avg Ticket ($)",
+    "healthy": "Balanced",
+    "bottleneckAlert": "1 Bottleneck",
+    "bottlenecksAlert": "{{count}} Bottlenecks",
+    "focusBottleneck": "Click to inspect bottleneck node",
+    "resetPreset": "Reset preset"
   },
   "sandbox": {
     "tabs": {
@@ -161,21 +169,23 @@
   },
   "catalog": {
     "title": "Service Catalog",
-    "searchPlaceholder": "Search services or providers...",
+    "searchPlaceholder": "Search 45+ services or providers...",
     "allCategories": "All Categories",
     "allProviders": "All Providers",
     "freeTier": "Free Tier",
     "per": "per",
-    "dragHint": "Drag onto canvas or click +",
+    "dragHint": "Drag onto canvas or tap +",
     "addNode": "Add to canvas",
     "empty": "No services match your filter.",
     "categories": {
-      "compute": "Compute",
-      "database": "Database",
+      "compute": "Compute & Edge",
+      "database": "Databases",
+      "cache_storage": "Cache & Storage",
+      "ai_llm": "AI, LLMs & Vectors",
       "maps_geo": "Maps & Geo",
-      "ai_llm": "AI & LLMs",
       "payments": "Payments",
-      "messaging": "Messaging"
+      "messaging": "Messaging & Email",
+      "auth_observability": "Auth & Observability"
     }
   },
   "canvas": {
@@ -183,7 +193,9 @@
     "monthlyVolume": "Monthly Vol.",
     "monthlyCost": "Monthly Cost",
     "budgetShare": "Budget Share",
-    "emptyHint": "Drag services from the left catalog onto the canvas.",
+    "emptyHint": "Drag services from the catalog or tap + to add.",
+    "addServiceCta": "Add Service",
+    "fitView": "Fit Graph",
     "guide": {
       "toggle": "Quick Guide",
       "title": "Quick Start — 3 things you can do here",

@@ -1,23 +1,5 @@
 [
   {
-    "id": "gcp-firestore-reads",
-    "provider": "Google Cloud",
-    "name": "Cloud Firestore Document Reads",
-    "category": "database",
-    "unitName": "100k reads",
-    "unitSize": 100000,
-    "freeTierMonthly": 1500000,
-    "tiers": [
-      {
-        "upTo": null,
-        "pricePerUnit": 0.06
-      }
-    ],
-    "defaultOpsPerUserMonth": 150,
-    "sourceUrl": "https://cloud.google.com/firestore/pricing",
-    "lastUpdated": "2026-12-14T20:49:23.436Z"
-  },
-  {
     "id": "gcp-cloud-run",
     "provider": "Google Cloud",
     "name": "Cloud Run Requests",
@@ -33,124 +15,43 @@
     ],
     "defaultOpsPerUserMonth": 60,
     "sourceUrl": "https://cloud.google.com/run/pricing",
-    "lastUpdated": "2026-12-14T20:49:23.436Z"
+    "lastUpdated": "2026-12-14T22:24:00.574Z"
   },
   {
-    "id": "gcp-maps-places",
+    "id": "gcp-cloud-functions",
     "provider": "Google Cloud",
-    "name": "Google Maps Places Autocomplete",
-    "category": "maps_geo",
-    "unitName": "1k requests",
-    "unitSize": 1000,
-    "freeTierMonthly": 10000,
-    "tiers": [
-      {
-        "upTo": 100000,
-        "pricePerUnit": 2.83
-      },
-      {
-        "upTo": null,
-        "pricePerUnit": 2.27
-      }
-    ],
-    "defaultOpsPerUserMonth": 8,
-    "sourceUrl": "https://developers.google.com/maps/billing-and-pricing/pricing",
-    "lastUpdated": "2026-12-14T20:49:23.436Z"
-  },
-  {
-    "id": "gcp-fcm-messaging",
-    "provider": "Google Cloud",
-    "name": "Firebase Cloud Messaging (FCM)",
-    "category": "messaging",
-    "unitName": "1M notifications",
-    "unitSize": 1000000,
-    "freeTierMonthly": 100000000,
-    "tiers": [
-      {
-        "upTo": null,
-        "pricePerUnit": 0
-      }
-    ],
-    "defaultOpsPerUserMonth": 12,
-    "sourceUrl": "https://firebase.google.com/pricing",
-    "lastUpdated": "2026-12-14T20:49:23.436Z"
-  },
-  {
-    "id": "stripe-payments",
-    "provider": "Stripe",
-    "name": "Stripe Card Payments",
-    "category": "payments",
-    "unitName": "transaction",
-    "unitSize": 1,
-    "freeTierMonthly": 0,
-    "tiers": [
-      {
-        "upTo": null,
-        "pricePerUnit": 0.25
-      }
-    ],
-    "percentageFee": 0.015,
-    "defaultOpsPerUserMonth": 2,
-    "sourceUrl": "https://stripe.com/pricing",
-    "lastUpdated": "2026-12-14T20:49:23.436Z"
-  },
-  {
-    "id": "vercel-nextjs-hosting",
-    "provider": "Vercel",
-    "name": "Vercel Edge & Function Invocations",
+    "name": "Cloud Run Functions Invocations",
     "category": "compute",
     "unitName": "1M invocations",
+    "unitSize": 1000000,
+    "freeTierMonthly": 2000000,
+    "tiers": [
+      {
+        "upTo": null,
+        "pricePerUnit": 0.4
+      }
+    ],
+    "defaultOpsPerUserMonth": 50,
+    "sourceUrl": "https://cloud.google.com/functions/pricing",
+    "lastUpdated": "2026-12-14T22:24:00.574Z"
+  },
+  {
+    "id": "aws-lambda",
+    "provider": "AWS",
+    "name": "AWS Lambda Requests",
+    "category": "compute",
+    "unitName": "1M requests",
     "unitSize": 1000000,
     "freeTierMonthly": 1000000,
     "tiers": [
       {
         "upTo": null,
-        "pricePerUnit": 0.6
+        "pricePerUnit": 0.2
       }
     ],
-    "defaultOpsPerUserMonth": 80,
-    "sourceUrl": "https://vercel.com/pricing",
-    "lastUpdated": "2026-12-14T20:49:23.436Z"
-  },
-  {
-    "id": "supabase-postgres",
-    "provider": "Supabase",
-    "name": "Supabase Postgres API Requests",
-    "category": "database",
-    "unitName": "1M requests",
-    "unitSize": 1000000,
-    "freeTierMonthly": 5000000,
-    "tiers": [
-      {
-        "upTo": null,
-        "pricePerUnit": 1
-      }
-    ],
-    "defaultOpsPerUserMonth": 100,
-    "sourceUrl": "https://supabase.com/pricing",
-    "lastUpdated": "2026-12-14T20:49:23.436Z"
-  },
-  {
-    "id": "resend-email",
-    "provider": "Resend",
-    "name": "Resend Transactional Email",
-    "category": "messaging",
-    "unitName": "1k emails",
-    "unitSize": 1000,
-    "freeTierMonthly": 3000,
-    "tiers": [
-      {
-        "upTo": 50000,
-        "pricePerUnit": 0.4
-      },
-      {
-        "upTo": null,
-        "pricePerUnit": 0.25
-      }
-    ],
-    "defaultOpsPerUserMonth": 3,
-    "sourceUrl": "https://resend.com/pricing",
-    "lastUpdated": "2026-12-14T20:49:23.436Z"
+    "defaultOpsPerUserMonth": 120,
+    "sourceUrl": "https://aws.amazon.com/lambda/pricing/",
+    "lastUpdated": "2026-12-14T22:24:00.574Z"
   },
   {
     "id": "aws-api-gateway",
@@ -172,61 +73,7 @@
     ],
     "defaultOpsPerUserMonth": 120,
     "sourceUrl": "https://aws.amazon.com/api-gateway/pricing/",
-    "lastUpdated": "2026-12-14T20:49:23.436Z"
-  },
-  {
-    "id": "aws-lambda",
-    "provider": "AWS",
-    "name": "AWS Lambda Requests",
-    "category": "compute",
-    "unitName": "1M requests",
-    "unitSize": 1000000,
-    "freeTierMonthly": 1000000,
-    "tiers": [
-      {
-        "upTo": null,
-        "pricePerUnit": 0.2
-      }
-    ],
-    "defaultOpsPerUserMonth": 120,
-    "sourceUrl": "https://aws.amazon.com/lambda/pricing/",
-    "lastUpdated": "2026-12-14T20:49:23.436Z"
-  },
-  {
-    "id": "aws-s3-requests",
-    "provider": "AWS",
-    "name": "Amazon S3 GET/SELECT Requests",
-    "category": "database",
-    "unitName": "1k requests",
-    "unitSize": 1000,
-    "freeTierMonthly": 20000,
-    "tiers": [
-      {
-        "upTo": null,
-        "pricePerUnit": 0.0004
-      }
-    ],
-    "defaultOpsPerUserMonth": 40,
-    "sourceUrl": "https://aws.amazon.com/s3/pricing/",
-    "lastUpdated": "2026-12-14T20:49:23.436Z"
-  },
-  {
-    "id": "aws-dynamodb-reads",
-    "provider": "AWS",
-    "name": "Amazon DynamoDB On-Demand Reads",
-    "category": "database",
-    "unitName": "1M read units",
-    "unitSize": 1000000,
-    "freeTierMonthly": 2500000,
-    "tiers": [
-      {
-        "upTo": null,
-        "pricePerUnit": 0.25
-      }
-    ],
-    "defaultOpsPerUserMonth": 140,
-    "sourceUrl": "https://aws.amazon.com/dynamodb/pricing/on-demand/",
-    "lastUpdated": "2026-12-14T20:49:23.436Z"
+    "lastUpdated": "2026-12-14T22:24:00.574Z"
   },
   {
     "id": "azure-functions",
@@ -244,12 +91,300 @@
     ],
     "defaultOpsPerUserMonth": 80,
     "sourceUrl": "https://azure.microsoft.com/en-us/pricing/details/functions/",
-    "lastUpdated": "2026-12-14T20:49:23.436Z"
+    "lastUpdated": "2026-12-14T22:24:00.574Z"
+  },
+  {
+    "id": "azure-container-apps",
+    "provider": "Azure",
+    "name": "Azure Container Apps Requests",
+    "category": "compute",
+    "unitName": "1M requests",
+    "unitSize": 1000000,
+    "freeTierMonthly": 2000000,
+    "tiers": [
+      {
+        "upTo": null,
+        "pricePerUnit": 0.4
+      }
+    ],
+    "defaultOpsPerUserMonth": 70,
+    "sourceUrl": "https://azure.microsoft.com/en-us/pricing/details/container-apps/",
+    "lastUpdated": "2026-12-14T22:24:00.574Z"
+  },
+  {
+    "id": "vercel-nextjs-hosting",
+    "provider": "Vercel",
+    "name": "Vercel Edge & Function Invocations",
+    "category": "compute",
+    "unitName": "1M invocations",
+    "unitSize": 1000000,
+    "freeTierMonthly": 1000000,
+    "tiers": [
+      {
+        "upTo": null,
+        "pricePerUnit": 0.6
+      }
+    ],
+    "defaultOpsPerUserMonth": 80,
+    "sourceUrl": "https://vercel.com/pricing",
+    "lastUpdated": "2026-12-14T22:24:00.574Z"
+  },
+  {
+    "id": "cloudflare-workers",
+    "provider": "Cloudflare",
+    "name": "Cloudflare Workers Requests",
+    "category": "compute",
+    "unitName": "1M requests",
+    "unitSize": 1000000,
+    "freeTierMonthly": 10000000,
+    "tiers": [
+      {
+        "upTo": null,
+        "pricePerUnit": 0.3
+      }
+    ],
+    "defaultOpsPerUserMonth": 150,
+    "sourceUrl": "https://developers.cloudflare.com/workers/platform/pricing/",
+    "lastUpdated": "2026-12-14T22:24:00.574Z"
+  },
+  {
+    "id": "gcp-firestore-reads",
+    "provider": "Google Cloud",
+    "name": "Cloud Firestore Document Reads",
+    "category": "database",
+    "unitName": "100k reads",
+    "unitSize": 100000,
+    "freeTierMonthly": 1500000,
+    "tiers": [
+      {
+        "upTo": null,
+        "pricePerUnit": 0.06
+      }
+    ],
+    "defaultOpsPerUserMonth": 150,
+    "sourceUrl": "https://cloud.google.com/firestore/pricing",
+    "lastUpdated": "2026-12-14T22:24:00.574Z"
+  },
+  {
+    "id": "gcp-firestore-writes",
+    "provider": "Google Cloud",
+    "name": "Cloud Firestore Document Writes",
+    "category": "database",
+    "unitName": "100k writes",
+    "unitSize": 100000,
+    "freeTierMonthly": 600000,
+    "tiers": [
+      {
+        "upTo": null,
+        "pricePerUnit": 0.18
+      }
+    ],
+    "defaultOpsPerUserMonth": 30,
+    "sourceUrl": "https://cloud.google.com/firestore/pricing",
+    "lastUpdated": "2026-12-14T22:24:00.574Z"
+  },
+  {
+    "id": "supabase-postgres",
+    "provider": "Supabase",
+    "name": "Supabase Postgres API Requests",
+    "category": "database",
+    "unitName": "1M requests",
+    "unitSize": 1000000,
+    "freeTierMonthly": 5000000,
+    "tiers": [
+      {
+        "upTo": null,
+        "pricePerUnit": 1
+      }
+    ],
+    "defaultOpsPerUserMonth": 100,
+    "sourceUrl": "https://supabase.com/pricing",
+    "lastUpdated": "2026-12-14T22:24:00.574Z"
+  },
+  {
+    "id": "aws-dynamodb-reads",
+    "provider": "AWS",
+    "name": "Amazon DynamoDB On-Demand Reads",
+    "category": "database",
+    "unitName": "1M read units",
+    "unitSize": 1000000,
+    "freeTierMonthly": 2500000,
+    "tiers": [
+      {
+        "upTo": null,
+        "pricePerUnit": 0.25
+      }
+    ],
+    "defaultOpsPerUserMonth": 140,
+    "sourceUrl": "https://aws.amazon.com/dynamodb/pricing/on-demand/",
+    "lastUpdated": "2026-12-14T22:24:00.574Z"
+  },
+  {
+    "id": "aws-dynamodb-writes",
+    "provider": "AWS",
+    "name": "Amazon DynamoDB On-Demand Writes",
+    "category": "database",
+    "unitName": "1M write units",
+    "unitSize": 1000000,
+    "freeTierMonthly": 500000,
+    "tiers": [
+      {
+        "upTo": null,
+        "pricePerUnit": 1.25
+      }
+    ],
+    "defaultOpsPerUserMonth": 25,
+    "sourceUrl": "https://aws.amazon.com/dynamodb/pricing/on-demand/",
+    "lastUpdated": "2026-12-14T22:24:00.574Z"
+  },
+  {
+    "id": "neon-postgres",
+    "provider": "Neon",
+    "name": "Neon Serverless Postgres Queries",
+    "category": "database",
+    "unitName": "1M queries",
+    "unitSize": 1000000,
+    "freeTierMonthly": 3000000,
+    "tiers": [
+      {
+        "upTo": null,
+        "pricePerUnit": 0.85
+      }
+    ],
+    "defaultOpsPerUserMonth": 110,
+    "sourceUrl": "https://neon.tech/pricing",
+    "lastUpdated": "2026-12-14T22:24:00.574Z"
+  },
+  {
+    "id": "turso-libsql",
+    "provider": "Turso",
+    "name": "Turso Edge SQLite Row Reads",
+    "category": "database",
+    "unitName": "1B row reads",
+    "unitSize": 1000000000,
+    "freeTierMonthly": 500000000,
+    "tiers": [
+      {
+        "upTo": null,
+        "pricePerUnit": 0.75
+      }
+    ],
+    "defaultOpsPerUserMonth": 5000,
+    "sourceUrl": "https://turso.tech/pricing",
+    "lastUpdated": "2026-12-14T22:24:00.574Z"
+  },
+  {
+    "id": "mongodb-atlas",
+    "provider": "MongoDB",
+    "name": "MongoDB Atlas Serverless RPU",
+    "category": "database",
+    "unitName": "1M RPU",
+    "unitSize": 1000000,
+    "freeTierMonthly": 1000000,
+    "tiers": [
+      {
+        "upTo": null,
+        "pricePerUnit": 0.1
+      }
+    ],
+    "defaultOpsPerUserMonth": 160,
+    "sourceUrl": "https://www.mongodb.com/pricing",
+    "lastUpdated": "2026-12-14T22:24:00.574Z"
+  },
+  {
+    "id": "upstash-redis",
+    "provider": "Upstash",
+    "name": "Upstash Serverless Redis Commands",
+    "category": "cache_storage",
+    "unitName": "100k commands",
+    "unitSize": 100000,
+    "freeTierMonthly": 500000,
+    "tiers": [
+      {
+        "upTo": null,
+        "pricePerUnit": 0.2
+      }
+    ],
+    "defaultOpsPerUserMonth": 120,
+    "sourceUrl": "https://upstash.com/pricing",
+    "lastUpdated": "2026-12-14T22:24:00.574Z"
+  },
+  {
+    "id": "cloudflare-kv",
+    "provider": "Cloudflare",
+    "name": "Cloudflare Workers KV Reads",
+    "category": "cache_storage",
+    "unitName": "1M reads",
+    "unitSize": 1000000,
+    "freeTierMonthly": 10000000,
+    "tiers": [
+      {
+        "upTo": null,
+        "pricePerUnit": 0.5
+      }
+    ],
+    "defaultOpsPerUserMonth": 140,
+    "sourceUrl": "https://developers.cloudflare.com/kv/platform/pricing/",
+    "lastUpdated": "2026-12-14T22:24:00.574Z"
+  },
+  {
+    "id": "aws-s3-requests",
+    "provider": "AWS",
+    "name": "Amazon S3 GET/SELECT Requests",
+    "category": "cache_storage",
+    "unitName": "1k requests",
+    "unitSize": 1000,
+    "freeTierMonthly": 20000,
+    "tiers": [
+      {
+        "upTo": null,
+        "pricePerUnit": 0.0004
+      }
+    ],
+    "defaultOpsPerUserMonth": 40,
+    "sourceUrl": "https://aws.amazon.com/s3/pricing/",
+    "lastUpdated": "2026-12-14T22:24:00.574Z"
+  },
+  {
+    "id": "cloudflare-r2",
+    "provider": "Cloudflare",
+    "name": "Cloudflare R2 Class B Reads",
+    "category": "cache_storage",
+    "unitName": "1M reads",
+    "unitSize": 1000000,
+    "freeTierMonthly": 10000000,
+    "tiers": [
+      {
+        "upTo": null,
+        "pricePerUnit": 0.36
+      }
+    ],
+    "defaultOpsPerUserMonth": 90,
+    "sourceUrl": "https://developers.cloudflare.com/r2/pricing/",
+    "lastUpdated": "2026-12-14T22:24:00.574Z"
+  },
+  {
+    "id": "aws-cloudfront",
+    "provider": "AWS",
+    "name": "Amazon CloudFront HTTP Requests",
+    "category": "cache_storage",
+    "unitName": "10k requests",
+    "unitSize": 10000,
+    "freeTierMonthly": 10000000,
+    "tiers": [
+      {
+        "upTo": null,
+        "pricePerUnit": 0.01
+      }
+    ],
+    "defaultOpsPerUserMonth": 250,
+    "sourceUrl": "https://aws.amazon.com/cloudfront/pricing/",
+    "lastUpdated": "2026-12-14T22:24:00.574Z"
   },
   {
     "id": "llm-gemini-flash",
     "provider": "Google AI",
-    "name": "Gemini 2.5 Flash (Input+Output)",
+    "name": "Gemini 2.5 Flash (Blended Tokens)",
     "category": "ai_llm",
     "unitName": "1M tokens",
     "unitSize": 1000000,
@@ -262,7 +397,25 @@
     ],
     "defaultOpsPerUserMonth": 25000,
     "sourceUrl": "https://ai.google.dev/pricing",
-    "lastUpdated": "2026-12-14T20:49:23.436Z"
+    "lastUpdated": "2026-12-14T22:24:00.574Z"
+  },
+  {
+    "id": "llm-gemini-pro",
+    "provider": "Google AI",
+    "name": "Gemini 2.5 Pro (Blended Tokens)",
+    "category": "ai_llm",
+    "unitName": "1M tokens",
+    "unitSize": 1000000,
+    "freeTierMonthly": 0,
+    "tiers": [
+      {
+        "upTo": null,
+        "pricePerUnit": 3.44
+      }
+    ],
+    "defaultOpsPerUserMonth": 15000,
+    "sourceUrl": "https://ai.google.dev/pricing",
+    "lastUpdated": "2026-12-14T22:24:00.574Z"
   },
   {
     "id": "llm-gpt-4o",
@@ -280,7 +433,25 @@
     ],
     "defaultOpsPerUserMonth": 25000,
     "sourceUrl": "https://openai.com/api/pricing/",
-    "lastUpdated": "2026-12-14T20:49:23.436Z"
+    "lastUpdated": "2026-12-14T22:24:00.574Z"
+  },
+  {
+    "id": "llm-gpt-4o-mini",
+    "provider": "OpenAI",
+    "name": "GPT-4o mini (Blended Tokens)",
+    "category": "ai_llm",
+    "unitName": "1M tokens",
+    "unitSize": 1000000,
+    "freeTierMonthly": 0,
+    "tiers": [
+      {
+        "upTo": null,
+        "pricePerUnit": 0.26
+      }
+    ],
+    "defaultOpsPerUserMonth": 35000,
+    "sourceUrl": "https://openai.com/api/pricing/",
+    "lastUpdated": "2026-12-14T22:24:00.574Z"
   },
   {
     "id": "llm-claude-sonnet",
@@ -298,6 +469,381 @@
     ],
     "defaultOpsPerUserMonth": 20000,
     "sourceUrl": "https://www.anthropic.com/pricing",
-    "lastUpdated": "2026-12-14T20:49:23.436Z"
+    "lastUpdated": "2026-12-14T22:24:00.574Z"
+  },
+  {
+    "id": "llm-claude-haiku",
+    "provider": "Anthropic",
+    "name": "Claude 3.5 Haiku (Blended Tokens)",
+    "category": "ai_llm",
+    "unitName": "1M tokens",
+    "unitSize": 1000000,
+    "freeTierMonthly": 0,
+    "tiers": [
+      {
+        "upTo": null,
+        "pricePerUnit": 1.6
+      }
+    ],
+    "defaultOpsPerUserMonth": 30000,
+    "sourceUrl": "https://www.anthropic.com/pricing",
+    "lastUpdated": "2026-12-14T22:24:00.574Z"
+  },
+  {
+    "id": "llm-llama-70b",
+    "provider": "Groq",
+    "name": "Llama 3.3 70B Inference",
+    "category": "ai_llm",
+    "unitName": "1M tokens",
+    "unitSize": 1000000,
+    "freeTierMonthly": 0,
+    "tiers": [
+      {
+        "upTo": null,
+        "pricePerUnit": 0.64
+      }
+    ],
+    "defaultOpsPerUserMonth": 30000,
+    "sourceUrl": "https://groq.com/pricing/",
+    "lastUpdated": "2026-12-14T22:24:00.574Z"
+  },
+  {
+    "id": "openai-embeddings",
+    "provider": "OpenAI",
+    "name": "Text Embedding 3 Small",
+    "category": "ai_llm",
+    "unitName": "1M tokens",
+    "unitSize": 1000000,
+    "freeTierMonthly": 0,
+    "tiers": [
+      {
+        "upTo": null,
+        "pricePerUnit": 0.02
+      }
+    ],
+    "defaultOpsPerUserMonth": 40000,
+    "sourceUrl": "https://openai.com/api/pricing/",
+    "lastUpdated": "2026-12-14T22:24:00.574Z"
+  },
+  {
+    "id": "pinecone-vector-reads",
+    "provider": "Pinecone",
+    "name": "Pinecone Serverless Read Units",
+    "category": "ai_llm",
+    "unitName": "1M read units",
+    "unitSize": 1000000,
+    "freeTierMonthly": 2000000,
+    "tiers": [
+      {
+        "upTo": null,
+        "pricePerUnit": 8.25
+      }
+    ],
+    "defaultOpsPerUserMonth": 250,
+    "sourceUrl": "https://www.pinecone.io/pricing/",
+    "lastUpdated": "2026-12-14T22:24:00.574Z"
+  },
+  {
+    "id": "gcp-maps-places",
+    "provider": "Google Cloud",
+    "name": "Google Maps Places Autocomplete",
+    "category": "maps_geo",
+    "unitName": "1k requests",
+    "unitSize": 1000,
+    "freeTierMonthly": 10000,
+    "tiers": [
+      {
+        "upTo": 100000,
+        "pricePerUnit": 2.83
+      },
+      {
+        "upTo": null,
+        "pricePerUnit": 2.27
+      }
+    ],
+    "defaultOpsPerUserMonth": 8,
+    "sourceUrl": "https://developers.google.com/maps/billing-and-pricing/pricing",
+    "lastUpdated": "2026-12-14T22:24:00.574Z"
+  },
+  {
+    "id": "gcp-maps-routes",
+    "provider": "Google Cloud",
+    "name": "Google Maps Routes API",
+    "category": "maps_geo",
+    "unitName": "1k requests",
+    "unitSize": 1000,
+    "freeTierMonthly": 10000,
+    "tiers": [
+      {
+        "upTo": 100000,
+        "pricePerUnit": 5
+      },
+      {
+        "upTo": null,
+        "pricePerUnit": 4
+      }
+    ],
+    "defaultOpsPerUserMonth": 5,
+    "sourceUrl": "https://developers.google.com/maps/billing-and-pricing/pricing",
+    "lastUpdated": "2026-12-14T22:24:00.574Z"
+  },
+  {
+    "id": "mapbox-geocoding",
+    "provider": "Mapbox",
+    "name": "Mapbox Temporary Geocoding",
+    "category": "maps_geo",
+    "unitName": "1k requests",
+    "unitSize": 1000,
+    "freeTierMonthly": 100000,
+    "tiers": [
+      {
+        "upTo": null,
+        "pricePerUnit": 0.75
+      }
+    ],
+    "defaultOpsPerUserMonth": 12,
+    "sourceUrl": "https://www.mapbox.com/pricing",
+    "lastUpdated": "2026-12-14T22:24:00.574Z"
+  },
+  {
+    "id": "mapbox-gl-loads",
+    "provider": "Mapbox",
+    "name": "Mapbox GL JS Map Loads",
+    "category": "maps_geo",
+    "unitName": "1k loads",
+    "unitSize": 1000,
+    "freeTierMonthly": 50000,
+    "tiers": [
+      {
+        "upTo": null,
+        "pricePerUnit": 5
+      }
+    ],
+    "defaultOpsPerUserMonth": 10,
+    "sourceUrl": "https://www.mapbox.com/pricing",
+    "lastUpdated": "2026-12-14T22:24:00.574Z"
+  },
+  {
+    "id": "stripe-payments",
+    "provider": "Stripe",
+    "name": "Stripe Card Payments",
+    "category": "payments",
+    "unitName": "transaction",
+    "unitSize": 1,
+    "freeTierMonthly": 0,
+    "tiers": [
+      {
+        "upTo": null,
+        "pricePerUnit": 0.25
+      }
+    ],
+    "percentageFee": 0.015,
+    "defaultOpsPerUserMonth": 2,
+    "sourceUrl": "https://stripe.com/pricing",
+    "lastUpdated": "2026-12-14T22:24:00.574Z"
+  },
+  {
+    "id": "paddle-mor",
+    "provider": "Paddle",
+    "name": "Paddle SaaS Merchant of Record",
+    "category": "payments",
+    "unitName": "transaction",
+    "unitSize": 1,
+    "freeTierMonthly": 0,
+    "tiers": [
+      {
+        "upTo": null,
+        "pricePerUnit": 0.5
+      }
+    ],
+    "percentageFee": 0.05,
+    "defaultOpsPerUserMonth": 1,
+    "sourceUrl": "https://www.paddle.com/pricing",
+    "lastUpdated": "2026-12-14T22:24:00.574Z"
+  },
+  {
+    "id": "paypal-checkout",
+    "provider": "PayPal",
+    "name": "PayPal Standard Checkout",
+    "category": "payments",
+    "unitName": "transaction",
+    "unitSize": 1,
+    "freeTierMonthly": 0,
+    "tiers": [
+      {
+        "upTo": null,
+        "pricePerUnit": 0.49
+      }
+    ],
+    "percentageFee": 0.0349,
+    "defaultOpsPerUserMonth": 1,
+    "sourceUrl": "https://www.paypal.com/us/business/paypal-business-fees",
+    "lastUpdated": "2026-12-14T22:24:00.574Z"
+  },
+  {
+    "id": "resend-email",
+    "provider": "Resend",
+    "name": "Resend Transactional Email",
+    "category": "messaging",
+    "unitName": "1k emails",
+    "unitSize": 1000,
+    "freeTierMonthly": 3000,
+    "tiers": [
+      {
+        "upTo": 50000,
+        "pricePerUnit": 0.4
+      },
+      {
+        "upTo": null,
+        "pricePerUnit": 0.25
+      }
+    ],
+    "defaultOpsPerUserMonth": 3,
+    "sourceUrl": "https://resend.com/pricing",
+    "lastUpdated": "2026-12-14T22:24:00.574Z"
+  },
+  {
+    "id": "postmark-email",
+    "provider": "Postmark",
+    "name": "Postmark Transactional Email",
+    "category": "messaging",
+    "unitName": "1k emails",
+    "unitSize": 1000,
+    "freeTierMonthly": 100,
+    "tiers": [
+      {
+        "upTo": null,
+        "pricePerUnit": 1.25
+      }
+    ],
+    "defaultOpsPerUserMonth": 3,
+    "sourceUrl": "https://postmarkapp.com/pricing",
+    "lastUpdated": "2026-12-14T22:24:00.574Z"
+  },
+  {
+    "id": "twilio-sms",
+    "provider": "Twilio",
+    "name": "Twilio Programmable SMS (OTP)",
+    "category": "messaging",
+    "unitName": "SMS",
+    "unitSize": 1,
+    "freeTierMonthly": 0,
+    "tiers": [
+      {
+        "upTo": null,
+        "pricePerUnit": 0.0079
+      }
+    ],
+    "defaultOpsPerUserMonth": 2,
+    "sourceUrl": "https://www.twilio.com/en-us/sms/pricing",
+    "lastUpdated": "2026-12-14T22:24:00.574Z"
+  },
+  {
+    "id": "twilio-whatsapp",
+    "provider": "Twilio",
+    "name": "WhatsApp Business Conversations",
+    "category": "messaging",
+    "unitName": "message",
+    "unitSize": 1,
+    "freeTierMonthly": 1000,
+    "tiers": [
+      {
+        "upTo": null,
+        "pricePerUnit": 0.035
+      }
+    ],
+    "defaultOpsPerUserMonth": 3,
+    "sourceUrl": "https://www.twilio.com/en-us/whatsapp/pricing",
+    "lastUpdated": "2026-12-14T22:24:00.574Z"
+  },
+  {
+    "id": "gcp-fcm-messaging",
+    "provider": "Google Cloud",
+    "name": "Firebase Cloud Messaging (FCM)",
+    "category": "messaging",
+    "unitName": "1M notifications",
+    "unitSize": 1000000,
+    "freeTierMonthly": 100000000,
+    "tiers": [
+      {
+        "upTo": null,
+        "pricePerUnit": 0
+      }
+    ],
+    "defaultOpsPerUserMonth": 12,
+    "sourceUrl": "https://firebase.google.com/pricing",
+    "lastUpdated": "2026-12-14T22:24:00.574Z"
+  },
+  {
+    "id": "clerk-auth",
+    "provider": "Clerk",
+    "name": "Clerk Authentication (MAU)",
+    "category": "auth_observability",
+    "unitName": "MAU",
+    "unitSize": 1,
+    "freeTierMonthly": 10000,
+    "tiers": [
+      {
+        "upTo": null,
+        "pricePerUnit": 0.02
+      }
+    ],
+    "defaultOpsPerUserMonth": 1,
+    "sourceUrl": "https://clerk.com/pricing",
+    "lastUpdated": "2026-12-14T22:24:00.574Z"
+  },
+  {
+    "id": "algolia-search",
+    "provider": "Algolia",
+    "name": "Algolia Search Queries",
+    "category": "auth_observability",
+    "unitName": "1k queries",
+    "unitSize": 1000,
+    "freeTierMonthly": 10000,
+    "tiers": [
+      {
+        "upTo": null,
+        "pricePerUnit": 0.5
+      }
+    ],
+    "defaultOpsPerUserMonth": 20,
+    "sourceUrl": "https://www.algolia.com/pricing/",
+    "lastUpdated": "2026-12-14T22:24:00.574Z"
+  },
+  {
+    "id": "sentry-errors",
+    "provider": "Sentry",
+    "name": "Sentry Error & Trace Events",
+    "category": "auth_observability",
+    "unitName": "100k events",
+    "unitSize": 100000,
+    "freeTierMonthly": 50000,
+    "tiers": [
+      {
+        "upTo": null,
+        "pricePerUnit": 2.9
+      }
+    ],
+    "defaultOpsPerUserMonth": 5,
+    "sourceUrl": "https://sentry.io/pricing/",
+    "lastUpdated": "2026-12-14T22:24:00.574Z"
+  },
+  {
+    "id": "posthog-analytics",
+    "provider": "PostHog",
+    "name": "PostHog Product Analytics Events",
+    "category": "auth_observability",
+    "unitName": "1M events",
+    "unitSize": 1000000,
+    "freeTierMonthly": 1000000,
+    "tiers": [
+      {
+        "upTo": null,
+        "pricePerUnit": 0.00005
+      }
+    ],
+    "defaultOpsPerUserMonth": 80,
+    "sourceUrl": "https://posthog.com/pricing",
+    "lastUpdated": "2026-12-14T22:24:00.574Z"
   }
 ]

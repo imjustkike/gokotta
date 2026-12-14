@@ -132,11 +132,19 @@
     "preset": "Preset de Arquitectura",
     "mau": "Usuarios (MAU)",
     "cacheHitRate": "Tasa de Caché",
-    "estimatedMonthly": "Factura Mensual Est.",
-    "arpu": "Coste / MAU",
+    "estimatedMonthly": "Est. / mes",
+    "arpu": "/ MAU",
     "theme": "Tema",
     "language": "Idioma",
-    "controls": "Controles"
+    "controls": "Simular",
+    "assumptions": "Supuestos",
+    "sessionsPerUser": "Sesiones / Usuario / Mes",
+    "avgTicket": "Ticket Medio ($)",
+    "healthy": "Equilibrada",
+    "bottleneckAlert": "1 Bottleneck",
+    "bottlenecksAlert": "{{count}} Bottlenecks",
+    "focusBottleneck": "Clic para inspeccionar el cuello de botella",
+    "resetPreset": "Reiniciar preset"
   },
   "sandbox": {
     "tabs": {
@@ -161,7 +169,7 @@
   },
   "catalog": {
     "title": "Catálogo de Servicios",
-    "searchPlaceholder": "Buscar servicios o proveedores...",
+    "searchPlaceholder": "Buscar +45 servicios o proveedores...",
     "allCategories": "Todas las categorías",
     "allProviders": "Todos los proveedores",
     "freeTier": "Capa Gratuita",
@@ -170,12 +178,14 @@
     "addNode": "Añadir al lienzo",
     "empty": "Ningún servicio coincide con el filtro.",
     "categories": {
-      "compute": "Cómputo",
-      "database": "Base de Datos",
+      "compute": "Cómputo y Edge",
+      "database": "Bases de Datos",
+      "cache_storage": "Caché y Storage",
+      "ai_llm": "IA, LLMs y Vectores",
       "maps_geo": "Mapas y Geo",
-      "ai_llm": "IA y LLMs",
       "payments": "Pagos",
-      "messaging": "Mensajería"
+      "messaging": "Mensajería y Email",
+      "auth_observability": "Auth y Observabilidad"
     }
   },
   "canvas": {
@@ -183,7 +193,9 @@
     "monthlyVolume": "Vol. Mensual",
     "monthlyCost": "Coste Mensual",
     "budgetShare": "% Presupuesto",
-    "emptyHint": "Arrastra servicios desde el catálogo izquierdo al lienzo.",
+    "emptyHint": "Arrastra servicios del catálogo o pulsa + para añadir.",
+    "addServiceCta": "Añadir Servicio",
+    "fitView": "Ajustar Grafo",
     "guide": {
       "toggle": "Guía Rápida",
       "title": "Guía rápida — 3 cosas que puedes hacer aquí",

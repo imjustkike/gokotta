@@ -23,7 +23,7 @@ export function CatalogServiceCard({ item, onAdd }: CatalogServiceCardProps) {
     <div
       draggable
       onDragStart={handleDragStart}
-      className="group flex flex-col gap-1.5 rounded-lg border border-[var(--border-color)] bg-[var(--bg-elevated)] p-2.5 cursor-grab active:cursor-grabbing hover:border-[var(--accent)] transition"
+      className="group flex flex-col gap-1.5 rounded-xl border border-[var(--border-color)] bg-[var(--bg-elevated)] p-2.5 cursor-grab active:cursor-grabbing hover:border-[var(--accent)] transition-colors"
     >
       <div className="flex items-start justify-between gap-2">
         <div className="flex items-start gap-1.5 min-w-0">
@@ -32,9 +32,8 @@ export function CatalogServiceCard({ item, onAdd }: CatalogServiceCardProps) {
             <div className="text-xs font-semibold text-[var(--text-primary)] truncate">
               {item.name}
             </div>
-            <div className="mt-0.5 flex items-center gap-1.5 flex-wrap">
+            <div className="mt-1 flex items-center gap-1.5 flex-wrap">
               <Badge variant="accent">{item.provider}</Badge>
-              <Badge>{t(`catalog.categories.${item.category}`)}</Badge>
             </div>
           </div>
         </div>
@@ -43,7 +42,8 @@ export function CatalogServiceCard({ item, onAdd }: CatalogServiceCardProps) {
           type="button"
           onClick={() => onAdd(item)}
           title={t('catalog.addNode')}
-          className="rounded-md border border-[var(--border-color)] bg-[var(--bg-surface)] p-1 text-[var(--text-muted)] hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer shrink-0 transition"
+          aria-label={t('catalog.addNode')}
+          className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-[var(--border-color)] bg-[var(--bg-surface)] text-[var(--text-muted)] hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer shrink-0 transition-colors"
         >
           <Plus className="h-3.5 w-3.5" />
         </button>
