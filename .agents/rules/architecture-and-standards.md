@@ -20,10 +20,15 @@
 - Every label, button, tooltip, placeholder, and alert MUST use `useTranslation()` (`t('key')`) from `react-i18next`.
 - Maintain parity across all locale files (`src/features/i18n/locales/en.json`, `src/features/i18n/locales/es.json`).
 
-## 3. Theming & Custom Themes
+## 3. Theming, Custom Themes & Unified Component Geometry
 - Never hardcode hex/rgb colors for backgrounds, surfaces, borders, or text in components.
 - Always use semantic CSS custom properties (`var(--bg-canvas)`, `var(--bg-surface)`, `var(--text-primary)`, `var(--accent)`, `var(--danger)`, `var(--warning)`, etc.) mapped in Tailwind.
-- Built-in themes (`light`, `dark`, `nord`) and user-defined custom themes MUST apply seamlessly via `document.documentElement` CSS variables and persist in `localStorage`.
+- Built-in themes (`light`, `dark`, `nord`, `emerald`) and user-defined custom themes MUST apply seamlessly via `document.documentElement` CSS variables and persist in `localStorage`.
+- **Single-Page Visual Homogeneity (Strict Radii & Heights)**:
+  - Interactive controls (all buttons, inputs, selects, language/theme switchers): always use `rounded-lg` (`8px`) and exact height tokens (`h-8` / `32px` for header/toolbar controls, `h-10` / `40px` for primary/hero CTAs). Never mix `rounded-full` buttons with `rounded-md` buttons on the same page.
+  - Containers (all cards, bento panels, React Flow nodes, dropdown menus, popovers, showcase frames): always use `rounded-xl` (`12px`) with `1px solid var(--border-color)`.
+  - Badges / status tags: compact `rounded-md` (`6px`).
+  - Keep animations crisp and unjittered: dropdowns/popovers animate only the container (`opacity` + `y` / `scale`, `<= 180ms`), never heavy per-item staggers inside small menus.
 
 ## 4. TypeScript & Code Quality
 - Strict TypeScript (`strict: true`, no `any`).

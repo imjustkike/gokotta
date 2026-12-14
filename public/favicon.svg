@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <style>
+    .ink { stroke: #09090b; }
+    .dot-ink { fill: #09090b; }
+    @media (prefers-color-scheme: dark) {
+      .ink { stroke: #fafafa; }
+      .dot-ink { fill: #fafafa; }
+    }
+  </style>
+  <!-- Swedish minimalist ö: two umlaut nodes + Funkis split-horizon geometric o (zero container) -->
+  <circle cx="11.5" cy="4.6" r="2.1" class="dot-ink"/>
+  <circle cx="20.5" cy="4.6" r="2.1" fill="#f59e0b"/>
+  <!-- Upper rising sun arch -->
+  <path d="M8.4 17.6A7.6 7.6 0 0 1 23.6 17.6" class="ink" stroke-width="3.2" stroke-linecap="butt"/>
+  <!-- Lower horizon reflection arch -->
+  <path d="M23.6 21.4A7.6 7.6 0 0 1 8.4 21.4" class="ink" stroke-width="3.2" stroke-linecap="butt"/>
+</svg>
