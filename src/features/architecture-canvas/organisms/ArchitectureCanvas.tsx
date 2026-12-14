@@ -1,14 +1,14 @@
-import { useCallback, useRef, type DragEvent } from 'react';
+import { useCallback, useEffect, useRef, type DragEvent } from 'react';
 import {
   Background,
   BackgroundVariant,
   Controls,
   MiniMap,
   ReactFlow,
-  useReactFlow,
   ReactFlowProvider,
+  useReactFlow,
 } from '@xyflow/react';
-import { Compass, X } from 'lucide-react';
+import { Compass, Maximize2, Plus, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useSimulationStore } from '@/features/cost-simulation/store/useSimulationStore';
 import { Button } from '@/shared/ui/atoms/Button';
@@ -22,24 +22,35 @@ const nodeTypes = {
 interface ArchitectureCanvasProps {
   showGuide?: boolean;
   onDismissGuide?: () => void;
+  onOpenCatalogMobile?: () => void;
 }
 
 function ArchitectureCanvasInner({
   showGuide = false,
   onDismissGuide,
+  onOpenCatalogMobile,
 }: ArchitectureCanvasProps) {
   const { t } = useTranslation();
   const wrapperRef = useRef<HTMLDivElement>(null);
-  const { screenToFlowPosition } = useReactFlow();
+  const { screenToFlowPosition, fitView } = useReactFlow();
 
+  const activePresetId = useSimulationStore((s) => s.activePresetId);
   const nodes = useSimulationStore((s) => s.nodes);
   const edges = useSimulationStore((s) => s.edges);
   const catalog = useSimulationStore((s) => s.catalog);
+  const selectedNodeId = useSimulationStore((s) => s.selectedNodeId);
   const onNodesChange = useSimulationStore((s) => s.onNodesChange);
   const onEdgesChange = useSimulationStore((s) => s.onEdgesChange);
   const onConnect = useSimulationStore((s) => s.onConnect);
   const addNodeFromCatalog = useSimulationStore((s) => s.addNodeFromCatalog);
   const setSelectedNodeId = useSimulationStore((s) => s.setSelectedNodeId);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      void fitView({ padding: 0.2, duration: 240 });
+    }, 40);
+    return () => clearTimeout(timer);
+  }, [activePresetId, fitView]);
 
   const onDragOver = useCallback((event: DragEvent<HTMLDivElement>) => {
     event.preventDefault();
@@ -72,21 +83,21 @@ function ArchitectureCanvasInner({
       onDrop={onDrop}
     >
       {showGuide && (
-        <div className="absolute left-3 right-3 top-3 sm:left-4 sm:right-4 sm:top-4 z-20 mx-auto max-w-3xl rounded-xl border border-[color-mix(in_oklab,var(--accent)_45%,var(--border-color))] bg-[color-mix(in_oklab,var(--bg-surface)_94%,transparent)] p-3 sm:p-3.5 shadow-2xl backdrop-blur-md">
-          <div className="flex items-start justify-between gap-2 sm:gap-3">
+        <div className="hidden sm:block absolute left-4 right-4 top-4 z-20 mx-auto max-w-3xl rounded-xl border border-[color-mix(in_oklab,var(--accent)_45%,var(--border-color))] bg-[color-mix(in_oklab,var(--bg-surface)_94%,transparent)] p-3.5 shadow-2xl backdrop-blur-md">
+          <div className="flex items-start justify-between gap-3">
             <div className="space-y-1.5">
-              <div className="flex items-center gap-2 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[var(--accent)]">
-                <Compass className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--accent)]">
+                <Compass className="h-4 w-4 shrink-0" />
                 <span>{t('canvas.guide.title')}</span>
               </div>
-              <div className="grid grid-cols-1 gap-1.5 text-[11px] sm:text-xs text-[var(--text-primary)] sm:grid-cols-3">
-                <div className="rounded-md bg-[var(--bg-elevated)] px-2.5 py-1.5">
+              <div className="grid grid-cols-3 gap-1.5 text-xs text-[var(--text-primary)]">
+                <div className="rounded-lg bg-[var(--bg-elevated)] px-2.5 py-1.5">
                   {t('canvas.guide.step1')}
                 </div>
-                <div className="rounded-md bg-[var(--bg-elevated)] px-2.5 py-1.5">
+                <div className="rounded-lg bg-[var(--bg-elevated)] px-2.5 py-1.5">
                   {t('canvas.guide.step2')}
                 </div>
-                <div className="rounded-md bg-[var(--bg-elevated)] px-2.5 py-1.5">
+                <div className="rounded-lg bg-[var(--bg-elevated)] px-2.5 py-1.5">
                   {t('canvas.guide.step3')}
                 </div>
               </div>
@@ -95,7 +106,7 @@ function ArchitectureCanvasInner({
             {onDismissGuide && (
               <Button
                 variant="ghost"
-                size="sm"
+                size="icon"
                 onClick={onDismissGuide}
                 aria-label={t('canvas.guide.dismiss')}
               >
@@ -117,7 +128,7 @@ function ArchitectureCanvasInner({
         onPaneClick={() => setSelectedNodeId(null)}
         fitView
         fitViewOptions={{ padding: 0.2 }}
-        minZoom={0.25}
+        minZoom={0.22}
         deleteKeyCode={['Backspace', 'Delete']}
       >
         <Background
@@ -136,9 +147,36 @@ function ArchitectureCanvasInner({
         />
       </ReactFlow>
 
+      {/* Mobile Floating Quick Actions (+ Add Service & Fit Graph) */}
+      {!selectedNodeId && (
+        <div className="lg:hidden absolute bottom-3 right-3 z-20 flex items-center gap-2">
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={() => void fitView({ padding: 0.2, duration: 240 })}
+            aria-label={t('canvas.fitView')}
+            title={t('canvas.fitView')}
+            className="w-8 px-0 shadow-lg"
+          >
+            <Maximize2 className="h-3.5 w-3.5" />
+          </Button>
+          {onOpenCatalogMobile && (
+            <Button
+              variant="primary"
+              size="sm"
+              onClick={onOpenCatalogMobile}
+              className="shadow-lg"
+            >
+              <Plus className="h-3.5 w-3.5" />
+              {t('canvas.addServiceCta')}
+            </Button>
+          )}
+        </div>
+      )}
+
       {nodes.length === 0 && (
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-          <div className="rounded-lg border border-dashed border-[var(--border-color)] bg-[var(--bg-surface)] px-4 py-3 text-xs text-[var(--text-muted)]">
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center px-4">
+          <div className="rounded-xl border border-dashed border-[var(--border-color)] bg-[var(--bg-surface)] px-4 py-3 text-xs text-[var(--text-muted)] text-center">
             {t('canvas.emptyHint')}
           </div>
         </div>

@@ -98,6 +98,7 @@ export function App() {
         <SimulationTopBar
           onBackToLanding={backToLanding}
           onToggleGuide={() => setShowGuide((prev) => !prev)}
+          onFocusNode={() => setActivePanel('canvas')}
         />
       }
       leftSidebar={
@@ -107,6 +108,7 @@ export function App() {
         <ArchitectureCanvas
           showGuide={showGuide}
           onDismissGuide={dismissGuide}
+          onOpenCatalogMobile={() => setActivePanel('catalog')}
         />
       }
       rightPanel={<ScaleProjectionPanel />}

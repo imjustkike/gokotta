@@ -2,7 +2,7 @@ import type { ButtonHTMLAttributes, ReactNode } from 'react';
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: 'primary' | 'secondary' | 'ghost' | 'danger';
-  size?: 'sm' | 'md';
+  size?: 'sm' | 'md' | 'icon';
   children: ReactNode;
 }
 
@@ -14,7 +14,11 @@ export function Button({
   ...props
 }: ButtonProps) {
   const sizeClass =
-    size === 'sm' ? 'h-8 px-3 text-xs' : 'h-10 px-4 text-sm';
+    size === 'icon'
+      ? 'h-8 w-8 p-0 text-xs shrink-0'
+      : size === 'sm'
+        ? 'h-8 px-3 text-xs'
+        : 'h-10 px-4 text-sm';
 
   const variantStyle: Record<NonNullable<ButtonProps['variant']>, string> = {
     primary:

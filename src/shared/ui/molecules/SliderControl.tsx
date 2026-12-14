@@ -20,7 +20,7 @@ export function SliderControl({
   onChange,
 }: SliderControlProps) {
   return (
-    <div className="flex flex-col gap-1 w-full md:w-auto md:min-w-[140px] md:max-w-[180px]">
+    <div className="flex flex-col gap-1 w-full lg:w-[116px] 2xl:w-[145px] shrink-0">
       <div className="flex items-center justify-between gap-2 text-xs">
         <span className="font-medium text-[var(--text-muted)] truncate">
           {label}

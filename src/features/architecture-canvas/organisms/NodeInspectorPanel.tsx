@@ -1,9 +1,11 @@
-import { Trash2, X } from 'lucide-react';
+import { Minus, Plus, Trash2, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useSimulationStore } from '@/features/cost-simulation/store/useSimulationStore';
 import { Button } from '@/shared/ui/atoms/Button';
 import { Card } from '@/shared/ui/atoms/Card';
 import { Input } from '@/shared/ui/atoms/Input';
+
+const QUICK_OPS_PRESETS = [1, 5, 10, 25, 100];
 
 export function NodeInspectorPanel() {
   const { t } = useTranslation();
@@ -20,9 +22,16 @@ export function NodeInspectorPanel() {
   if (!node) return null;
 
   const catalogItem = catalog.find((c) => c.id === node.data.config.catalogId);
+  const currentOps = node.data.config.opsMultiplier;
+
+  const stepOps = (delta: number) => {
+    const step = currentOps < 1 ? 0.1 : currentOps < 10 ? 1 : 5;
+    const next = Number(Math.max(0, currentOps + delta * step).toFixed(2));
+    updateNodeConfig(node.id, { opsMultiplier: next });
+  };
 
   return (
-    <Card className="absolute bottom-3 left-3 right-3 sm:right-auto sm:bottom-4 sm:left-4 z-20 w-auto sm:w-80 p-3.5 shadow-2xl">
+    <Card className="absolute bottom-3 left-3 right-3 sm:right-auto sm:bottom-4 sm:left-4 z-30 w-auto sm:w-80 p-3.5 shadow-2xl">
       <div className="mb-3 flex items-center justify-between border-b border-[var(--border-color)] pb-2">
         <div className="min-w-0">
           <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]">
@@ -36,9 +45,9 @@ export function NodeInspectorPanel() {
           type="button"
           onClick={() => setSelectedNodeId(null)}
           aria-label={t('canvas.inspector.close')}
-          className="rounded p-1 text-[var(--text-muted)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)] cursor-pointer"
+          className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-[var(--border-color)] bg-[var(--bg-elevated)] text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
         >
-          <X className="h-4 w-4" />
+          <X className="h-3.5 w-3.5" />
         </button>
       </div>
 
@@ -56,25 +65,68 @@ export function NodeInspectorPanel() {
           />
         </div>
 
-        <div>
-          <label className="mb-1 block text-xs font-medium text-[var(--text-muted)]">
+        <div className="space-y-1.5">
+          <label className="block text-xs font-medium text-[var(--text-muted)]">
             {t('canvas.inspector.opsMultiplier')}
           </label>
-          <Input
-            type="number"
-            min={0}
-            step={0.5}
-            value={node.data.config.opsMultiplier}
-            onChange={(e) => {
-              const parsed = Number(e.target.value);
-              if (!Number.isNaN(parsed) && parsed >= 0) {
-                updateNodeConfig(node.id, { opsMultiplier: parsed });
-              }
-            }}
-          />
+          <div className="flex items-center gap-1.5">
+            <Button
+              variant="secondary"
+              size="sm"
+              type="button"
+              onClick={() => stepOps(-1)}
+              className="w-8 px-0 shrink-0"
+              aria-label="-"
+            >
+              <Minus className="h-3.5 w-3.5" />
+            </Button>
+            <Input
+              type="number"
+              min={0}
+              step={0.5}
+              value={currentOps}
+              onChange={(e) => {
+                const parsed = Number(e.target.value);
+                if (!Number.isNaN(parsed) && parsed >= 0) {
+                  updateNodeConfig(node.id, { opsMultiplier: parsed });
+                }
+              }}
+              className="text-center tabular-nums"
+            />
+            <Button
+              variant="secondary"
+              size="sm"
+              type="button"
+              onClick={() => stepOps(1)}
+              className="w-8 px-0 shrink-0"
+              aria-label="+"
+            >
+              <Plus className="h-3.5 w-3.5" />
+            </Button>
+          </div>
+
+          {/* Touch-friendly quick multipliers */}
+          <div className="grid grid-cols-5 gap-1">
+            {QUICK_OPS_PRESETS.map((val) => (
+              <button
+                key={val}
+                type="button"
+                onClick={() =>
+                  updateNodeConfig(node.id, { opsMultiplier: val })
+                }
+                className={`h-7 rounded-md border text-[11px] font-semibold tabular-nums cursor-pointer transition-colors ${
+                  currentOps === val
+                    ? 'border-[var(--accent)] bg-[color-mix(in_oklab,var(--accent)_16%,transparent)] text-[var(--accent)]'
+                    : 'border-[var(--border-color)] bg-[var(--bg-elevated)] text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+                }`}
+              >
+                {val}x
+              </button>
+            ))}
+          </div>
         </div>
 
-        <label className="flex items-start gap-2 rounded-md border border-[var(--border-color)] bg-[var(--bg-elevated)] p-2 cursor-pointer">
+        <label className="flex items-start gap-2 rounded-lg border border-[var(--border-color)] bg-[var(--bg-elevated)] p-2.5 cursor-pointer">
           <input
             type="checkbox"
             checked={node.data.config.bypassCache}

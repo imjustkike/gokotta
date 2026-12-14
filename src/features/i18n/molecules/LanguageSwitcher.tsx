@@ -24,7 +24,7 @@ export function LanguageSwitcher() {
     <div
       role="group"
       aria-label={t('topbar.language')}
-      className="relative inline-grid h-8 grid-cols-2 items-center rounded-lg border border-[var(--border-color)] bg-[var(--bg-surface)] p-0.5 text-[11px] font-semibold"
+      className="relative inline-grid h-8 shrink-0 grid-cols-2 items-center rounded-lg border border-[var(--border-color)] bg-[var(--bg-surface)] p-0.5 text-[11px] font-semibold"
     >
       <span
         ref={thumbRef}
@@ -39,7 +39,7 @@ export function LanguageSwitcher() {
             type="button"
             onClick={() => void i18n.changeLanguage(lng)}
             aria-pressed={active}
-            className={`relative z-10 h-full px-2.5 uppercase tracking-wide cursor-pointer transition-colors ${
+            className={`relative z-10 h-full px-2.5 whitespace-nowrap uppercase tracking-wide cursor-pointer transition-colors ${
               active
                 ? 'text-[var(--text-primary)]'
                 : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'

@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
 import { LayoutGrid, Network, TrendingUp } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { useArchitectureCosts } from '@/features/cost-simulation/hooks/useArchitectureCosts';
+import { useSimulationStore } from '@/features/cost-simulation/store/useSimulationStore';
 
 export type SandboxMobilePanel = 'canvas' | 'catalog' | 'projection';
 
@@ -22,20 +24,29 @@ export function SandboxWorkspaceLayout({
   onChangePanel,
 }: SandboxWorkspaceLayoutProps) {
   const { t } = useTranslation();
+  const catalogCount = useSimulationStore((s) => s.catalog.length);
+  const nodesCount = useSimulationStore((s) => s.nodes.length);
+  const { nodeSummaries } = useArchitectureCosts();
+  const hasBottleneck = nodeSummaries.some((n) => n.isBottleneck);
 
   const tabs: Array<{
     id: SandboxMobilePanel;
     label: string;
+    badge?: string;
+    alert?: boolean;
     icon: ReactNode;
   }> = [
     {
       id: 'canvas',
       label: t('sandbox.tabs.canvas'),
+      badge: String(nodesCount),
+      alert: hasBottleneck,
       icon: <Network className="h-4 w-4" />,
     },
     {
       id: 'catalog',
       label: t('sandbox.tabs.catalog'),
+      badge: catalogCount > 0 ? String(catalogCount) : undefined,
       icon: <LayoutGrid className="h-4 w-4" />,
     },
     {
@@ -50,7 +61,6 @@ export function SandboxWorkspaceLayout({
       {topBar}
 
       <main className="flex flex-1 min-h-0 overflow-hidden">
-        {/* Left Catalog: always shown on lg+, or when selected on mobile/tablet */}
         <div
           className={`${
             activePanel === 'catalog' ? 'flex w-full' : 'hidden'
@@ -59,7 +69,6 @@ export function SandboxWorkspaceLayout({
           {leftSidebar}
         </div>
 
-        {/* Center Canvas: always shown on lg+, or when selected on mobile/tablet */}
         <section
           className={`${
             activePanel === 'canvas' ? 'flex' : 'hidden'
@@ -68,7 +77,6 @@ export function SandboxWorkspaceLayout({
           {canvas}
         </section>
 
-        {/* Right Projection: always shown on lg+, or when selected on mobile/tablet */}
         <div
           className={`${
             activePanel === 'projection' ? 'flex w-full' : 'hidden'
@@ -91,14 +99,29 @@ export function SandboxWorkspaceLayout({
               type="button"
               onClick={() => onChangePanel(tab.id)}
               aria-current={active ? 'page' : undefined}
-              className={`flex flex-col items-center justify-center gap-1 py-2 text-[11px] font-semibold cursor-pointer transition ${
+              className={`relative flex flex-col items-center justify-center gap-0.5 py-2 text-[11px] font-semibold cursor-pointer transition-colors ${
                 active
                   ? 'text-[var(--accent)] bg-[color-mix(in_oklab,var(--accent)_10%,transparent)]'
                   : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
               }`}
             >
-              {tab.icon}
-              <span>{tab.label}</span>
+              <span className="relative inline-flex items-center">
+                {tab.icon}
+                {tab.alert && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute -right-1.5 -top-0.5 h-2 w-2 rounded-full bg-[var(--danger)]"
+                  />
+                )}
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <span>{tab.label}</span>
+                {tab.badge && (
+                  <span className="text-[10px] opacity-75 tabular-nums">
+                    ({tab.badge})
+                  </span>
+                )}
+              </span>
             </button>
           );
         })}
