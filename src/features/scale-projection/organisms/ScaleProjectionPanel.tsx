@@ -44,7 +44,7 @@ export function ScaleProjectionPanel() {
   };
 
   return (
-    <aside className="flex h-full w-80 shrink-0 flex-col border-l border-[var(--border-color)] bg-[var(--bg-surface)]">
+    <aside className="flex h-full w-full lg:w-80 shrink-0 flex-col lg:border-l border-[var(--border-color)] bg-[var(--bg-surface)]">
       <div className="border-b border-[var(--border-color)] p-3.5">
         <div className="flex items-center gap-1.5">
           <TrendingUp className="h-4 w-4 text-[var(--accent)]" />

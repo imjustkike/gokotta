@@ -1,12 +1,12 @@
-import { useState } from 'react';
-import { Palette, RotateCcw, Check } from 'lucide-react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { Check, Palette, RotateCcw } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import {
   BUILT_IN_THEMES,
   useThemeStore,
 } from '@/features/theme-system/store/useThemeStore';
 import type { ThemeTokens } from '@/features/theme-system/types/theme';
-import { Button } from '@/shared/ui/atoms/Button';
 import { Card } from '@/shared/ui/atoms/Card';
 
 const EDITABLE_TOKENS: Array<{ key: keyof ThemeTokens; labelKey: string }> = [
@@ -24,6 +24,9 @@ const EDITABLE_TOKENS: Array<{ key: keyof ThemeTokens; labelKey: string }> = [
 export function ThemeSwitcherPopover() {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const popoverRef = useRef<HTMLDivElement>(null);
+
   const {
     activeThemeId,
     customTokens,
@@ -32,27 +35,71 @@ export function ThemeSwitcherPopover() {
     resetCustomTokens,
   } = useThemeStore();
 
+  useEffect(() => {
+    if (!open) return;
+    const onPointerDown = (e: MouseEvent) => {
+      if (rootRef.current && !rootRef.current.contains(e.target as Node)) {
+        setOpen(false);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    window.addEventListener('mousedown', onPointerDown);
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('mousedown', onPointerDown);
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [open]);
+
+  useLayoutEffect(() => {
+    if (!open || !popoverRef.current) return;
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    gsap.fromTo(
+      popoverRef.current,
+      { opacity: 0, y: -4, scale: 0.985 },
+      {
+        opacity: 1,
+        y: 0,
+        scale: 1,
+        duration: 0.16,
+        ease: 'power2.out',
+        transformOrigin: 'top right',
+        clearProps: 'transform,opacity',
+      }
+    );
+  }, [open]);
+
   return (
-    <div className="relative">
-      <Button
-        variant="secondary"
-        size="sm"
+    <div ref={rootRef} className="relative">
+      <button
+        type="button"
         onClick={() => setOpen((prev) => !prev)}
         aria-label={t('topbar.theme')}
+        aria-expanded={open}
+        className={`inline-flex h-8 items-center gap-1.5 rounded-lg border bg-[var(--bg-surface)] px-2.5 text-xs font-medium text-[var(--text-primary)] cursor-pointer transition-colors ${
+          open
+            ? 'border-[var(--accent)]'
+            : 'border-[var(--border-color)] hover:border-[color-mix(in_oklab,var(--text-muted)_45%,var(--border-color))]'
+        }`}
       >
         <Palette className="h-3.5 w-3.5 text-[var(--accent)]" />
         <span className="hidden sm:inline">{t('topbar.theme')}</span>
-      </Button>
+      </button>
 
       {open && (
-        <>
-          <div
-            className="fixed inset-0 z-40"
-            onClick={() => setOpen(false)}
-          />
-          <Card className="absolute right-0 top-full z-50 mt-2 w-72 p-3 shadow-2xl">
-            <div className="mb-2.5 flex items-center justify-between">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+        <div
+          ref={popoverRef}
+          className="absolute right-0 top-full z-50 mt-1.5 w-72 max-w-[calc(100vw-2rem)]"
+        >
+          <Card className="p-3 shadow-2xl">
+            <div className="mb-2 flex items-center justify-between">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                 {t('theme.builtIn')}
               </span>
             </div>
@@ -65,20 +112,22 @@ export function ThemeSwitcherPopover() {
                     key={preset.id}
                     type="button"
                     onClick={() => setTheme(preset.id)}
-                    className={`flex items-center justify-between rounded-md border px-2.5 py-1.5 text-xs font-medium cursor-pointer transition ${
+                    className={`flex h-8 items-center justify-between rounded-lg border px-2.5 text-xs font-medium cursor-pointer transition-colors duration-150 ${
                       isActive
-                        ? 'border-[var(--accent)] bg-[color-mix(in_srgb,var(--accent)_14%,transparent)] text-[var(--text-primary)]'
+                        ? 'border-[var(--accent)] bg-[color-mix(in_oklab,var(--accent)_14%,var(--bg-elevated))] text-[var(--text-primary)]'
                         : 'border-[var(--border-color)] bg-[var(--bg-elevated)] text-[var(--text-muted)] hover:text-[var(--text-primary)]'
                     }`}
                   >
                     <span className="flex items-center gap-1.5 truncate">
                       <span
-                        className="h-3 w-3 rounded-full border border-white/20 shrink-0"
+                        className="h-2.5 w-2.5 rounded-full border border-white/20 shrink-0"
                         style={{ backgroundColor: preset.tokens.accent }}
                       />
                       <span className="truncate">{t(preset.nameKey)}</span>
                     </span>
-                    {isActive && <Check className="h-3 w-3 text-[var(--accent)] shrink-0" />}
+                    {isActive && (
+                      <Check className="h-3 w-3 text-[var(--accent)] shrink-0" />
+                    )}
                   </button>
                 );
               })}
@@ -89,7 +138,7 @@ export function ThemeSwitcherPopover() {
                 <button
                   type="button"
                   onClick={() => setTheme('custom')}
-                  className={`text-xs font-semibold uppercase tracking-wider cursor-pointer ${
+                  className={`text-[11px] font-semibold uppercase tracking-wider cursor-pointer ${
                     activeThemeId === 'custom'
                       ? 'text-[var(--accent)]'
                       : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
@@ -125,7 +174,7 @@ export function ThemeSwitcherPopover() {
               </div>
             </div>
           </Card>
-        </>
+        </div>
       )}
     </div>
   );

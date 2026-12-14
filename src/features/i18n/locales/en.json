@@ -1,16 +1,149 @@
 {
   "app": {
     "name": "Gökotta",
-    "subtitle": "Architecture Cost Sandbox"
+    "subtitle": "Architecture Cost Sandbox",
+    "backToHome": "Overview"
+  },
+  "landing": {
+    "nav": {
+      "features": "Features",
+      "howItWorks": "How it works",
+      "presets": "Presets",
+      "openSandbox": "Open Sandbox",
+      "menu": "Toggle navigation menu"
+    },
+    "hero": {
+      "badge": "Local-First • Real Cloud & LLM Pricing",
+      "title": "Stop finding out what your architecture costs from a surprise cloud bill.",
+      "subtitle": "Gökotta lets you stress-test cloud services, APIs, and LLMs from 1k to 500k users before writing a single line of code—so you catch runaway bills and broken unit economics early.",
+      "primaryCta": "Test Your Architecture Free",
+      "secondaryCta": "Explore Presets",
+      "proof1": "Spot >45% cost killers in seconds",
+      "proof2": "Know your exact Cost / MAU",
+      "proof3": "Zero signup • Runs locally",
+      "previewTitle": "Try It Live",
+      "previewMau": "MAU",
+      "previewCacheLabel": "Redis Cache (65%)",
+      "previewTotal": "Est. Monthly Bill",
+      "previewBottleneck": "Bottleneck",
+      "previewHealthy": "Healthy",
+      "previewSaved": "Caching cuts your Maps & DB bill before it spirals.",
+      "previewSavingBadge": "Saves {{amount}}/mo"
+    },
+    "impact": {
+      "eyebrow": "The Cost of Guessing",
+      "title": "Why simulate before you ship?",
+      "subtitle": "Most cloud disasters don't happen because of bad code—they happen because nobody modeled unit economics at 50k users.",
+      "withoutTitle": "Without Gökotta",
+      "withoutBadge": "Guesswork & Surprise Bills",
+      "withoutItems": {
+        "oneTitle": "The $3,800 billing-day shock",
+        "oneDesc": "You discover an uncached Maps API, Firestore loop, or LLM prompt is burning 60% of revenue only after the invoice lands.",
+        "twoTitle": "Broken SaaS margins at scale",
+        "twoDesc": "Your architecture looks cheap on Free Tiers at 500 users—then collapses the week you hit Product Hunt or onboard an enterprise client.",
+        "threeTitle": "Endless 'feels right' architecture debates",
+        "threeDesc": "Teams argue for days about adding Redis or switching LLM models with gut feelings instead of hard numbers."
+      },
+      "withTitle": "With Gökotta",
+      "withBadge": "Predictable Unit Economics",
+      "withItems": {
+        "oneTitle": "Catch cost bottlenecks in 10 seconds",
+        "oneDesc": "Any node eating >45% of your budget lights up red automatically so you fix expensive endpoints before provisioning.",
+        "twoTitle": "See Free Tier cliffs from 1k to 500k MAU",
+        "twoDesc": "Watch your exact Cost / MAU and scale curve across 1k, 10k, 50k, and 100k users in real time.",
+        "threeTitle": "Prove ROI & export to your RFC",
+        "threeDesc": "Toggle Cache Hit Rate to quantify exact savings and copy a clean Markdown cost table into your PR or proposal."
+      },
+      "callout": "At 50k MAU, adding a 65% cache layer to a single Maps/DB flow can save $700+/mo before launch.",
+      "calloutCta": "Run your numbers now"
+    },
+    "features": {
+      "eyebrow": "Why Gökotta",
+      "title": "Everything you need to stress-test cloud economics",
+      "subtitle": "No spreadsheets, no sign-ups, no backend. Just real pricing formulas and instant visual feedback.",
+      "items": {
+        "canvas": {
+          "title": "Visual Architecture Canvas",
+          "description": "Drag and connect Compute, Databases, Maps, Payments, and LLMs with live per-node cost badges."
+        },
+        "catalog": {
+          "title": "API-Synced Pricing Catalog",
+          "description": "Updated weekly via GitHub Actions from Azure Retail Prices, LiteLLM models, and curated SaaS baselines."
+        },
+        "bottleneck": {
+          "title": "Automatic Bottleneck Alerts",
+          "description": "Any service consuming more than 45% of your total budget lights up immediately so you can optimize early."
+        },
+        "export": {
+          "title": "Scale Curve & Markdown Export",
+          "description": "Project costs across 1k, 10k, 50k, and 100k MAU and copy a clean Markdown table into any RFC or README."
+        }
+      }
+    },
+    "howItWorks": {
+      "eyebrow": "How it works",
+      "title": "From blank canvas to cost clarity in 3 steps",
+      "steps": {
+        "one": {
+          "title": "Start from a preset or drag services",
+          "description": "Pick a real-world stack like Ride-Hailing or AI SaaS, or drag any service from the catalog."
+        },
+        "two": {
+          "title": "Simulate MAU & Cache Hit Rate",
+          "description": "Slide Monthly Active Users and Cache Hit Rate to see how Free Tiers expire and caching cuts database bills."
+        },
+        "three": {
+          "title": "Fix bottlenecks & export",
+          "description": "Click any node to tune ops-per-session, eliminate >45% cost bottlenecks, and export your estimate as Markdown."
+        }
+      }
+    },
+    "presets": {
+      "eyebrow": "Zero-Setup Templates",
+      "title": "Jump straight into a real-world architecture",
+      "subtitle": "Click any template to open it directly inside the sandbox.",
+      "launchPreset": "Open in Sandbox"
+    },
+    "footer": {
+      "ctaTitle": "Ready to stress-test your next architecture?",
+      "ctaSubtitle": "Runs 100% in your browser. Switch themes, customize colors, or toggle EN/ES anytime.",
+      "ctaButton": "Start Simulating Now",
+      "note": "Gökotta — Local-First Architecture Cost Sandbox",
+      "etymology": "gökotta (n.) — Waking at dawn to hear the first birdsong.",
+      "status": "Local-First • 16 Cloud & LLM Services",
+      "cols": {
+        "product": "Product",
+        "presets": "Starter Stacks",
+        "engine": "Capabilities"
+      },
+      "links": {
+        "sandbox": "Interactive Sandbox",
+        "impact": "Why Simulate",
+        "features": "Core Features",
+        "howItWorks": "3-Step Workflow",
+        "pricingSync": "Synced JSON Catalog",
+        "bottleneckRule": ">45% Bottleneck Alert",
+        "markdownExport": "RFC Markdown Export"
+      },
+      "copyright": "Built for cloud architects & builders. Zero backend, zero tracking."
+    }
   },
   "topbar": {
     "preset": "Architecture Preset",
-    "mau": "Monthly Active Users (MAU)",
+    "mau": "Active Users (MAU)",
     "cacheHitRate": "Cache Hit Rate",
     "estimatedMonthly": "Est. Monthly Bill",
     "arpu": "Cost / MAU",
     "theme": "Theme",
-    "language": "Language"
+    "language": "Language",
+    "controls": "Controls"
+  },
+  "sandbox": {
+    "tabs": {
+      "canvas": "Canvas",
+      "catalog": "Catalog",
+      "projection": "Projection"
+    }
   },
   "presets": {
     "rideHailing": {
@@ -51,6 +184,14 @@
     "monthlyCost": "Monthly Cost",
     "budgetShare": "Budget Share",
     "emptyHint": "Drag services from the left catalog onto the canvas.",
+    "guide": {
+      "toggle": "Quick Guide",
+      "title": "Quick Start — 3 things you can do here",
+      "step1": "1. Drag services from the left catalog (or switch Presets above)",
+      "step2": "2. Slide MAU & Cache Hit Rate to watch Free Tiers & bills react",
+      "step3": "3. Click any node to tune Ops / Session and clear >45% bottlenecks",
+      "dismiss": "Got it"
+    },
     "inspector": {
       "title": "Node Configuration",
       "customLabel": "Custom Label",

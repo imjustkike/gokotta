@@ -8,8 +8,10 @@ import {
   useReactFlow,
   ReactFlowProvider,
 } from '@xyflow/react';
+import { Compass, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useSimulationStore } from '@/features/cost-simulation/store/useSimulationStore';
+import { Button } from '@/shared/ui/atoms/Button';
 import { NodeInspectorPanel } from './NodeInspectorPanel';
 import { ServiceNode } from './ServiceNode';
 
@@ -17,7 +19,15 @@ const nodeTypes = {
   serviceNode: ServiceNode,
 };
 
-function ArchitectureCanvasInner() {
+interface ArchitectureCanvasProps {
+  showGuide?: boolean;
+  onDismissGuide?: () => void;
+}
+
+function ArchitectureCanvasInner({
+  showGuide = false,
+  onDismissGuide,
+}: ArchitectureCanvasProps) {
   const { t } = useTranslation();
   const wrapperRef = useRef<HTMLDivElement>(null);
   const { screenToFlowPosition } = useReactFlow();
@@ -61,6 +71,41 @@ function ArchitectureCanvasInner() {
       onDragOver={onDragOver}
       onDrop={onDrop}
     >
+      {showGuide && (
+        <div className="absolute left-3 right-3 top-3 sm:left-4 sm:right-4 sm:top-4 z-20 mx-auto max-w-3xl rounded-xl border border-[color-mix(in_oklab,var(--accent)_45%,var(--border-color))] bg-[color-mix(in_oklab,var(--bg-surface)_94%,transparent)] p-3 sm:p-3.5 shadow-2xl backdrop-blur-md">
+          <div className="flex items-start justify-between gap-2 sm:gap-3">
+            <div className="space-y-1.5">
+              <div className="flex items-center gap-2 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[var(--accent)]">
+                <Compass className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />
+                <span>{t('canvas.guide.title')}</span>
+              </div>
+              <div className="grid grid-cols-1 gap-1.5 text-[11px] sm:text-xs text-[var(--text-primary)] sm:grid-cols-3">
+                <div className="rounded-md bg-[var(--bg-elevated)] px-2.5 py-1.5">
+                  {t('canvas.guide.step1')}
+                </div>
+                <div className="rounded-md bg-[var(--bg-elevated)] px-2.5 py-1.5">
+                  {t('canvas.guide.step2')}
+                </div>
+                <div className="rounded-md bg-[var(--bg-elevated)] px-2.5 py-1.5">
+                  {t('canvas.guide.step3')}
+                </div>
+              </div>
+            </div>
+
+            {onDismissGuide && (
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={onDismissGuide}
+                aria-label={t('canvas.guide.dismiss')}
+              >
+                <X className="h-3.5 w-3.5" />
+              </Button>
+            )}
+          </div>
+        </div>
+      )}
+
       <ReactFlow
         nodes={nodes}
         edges={edges}
@@ -71,6 +116,8 @@ function ArchitectureCanvasInner() {
         onNodeClick={(_, node) => setSelectedNodeId(node.id)}
         onPaneClick={() => setSelectedNodeId(null)}
         fitView
+        fitViewOptions={{ padding: 0.2 }}
+        minZoom={0.25}
         deleteKeyCode={['Backspace', 'Delete']}
       >
         <Background
@@ -81,6 +128,7 @@ function ArchitectureCanvasInner() {
         />
         <Controls />
         <MiniMap
+          className="hidden sm:block"
           nodeColor="var(--accent)"
           maskColor="rgba(0, 0, 0, 0.25)"
           pannable
@@ -101,10 +149,10 @@ function ArchitectureCanvasInner() {
   );
 }
 
-export function ArchitectureCanvas() {
+export function ArchitectureCanvas(props: ArchitectureCanvasProps) {
   return (
     <ReactFlowProvider>
-      <ArchitectureCanvasInner />
+      <ArchitectureCanvasInner {...props} />
     </ReactFlowProvider>
   );
 }

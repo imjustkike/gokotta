@@ -22,7 +22,7 @@ export function NodeInspectorPanel() {
   const catalogItem = catalog.find((c) => c.id === node.data.config.catalogId);
 
   return (
-    <Card className="absolute bottom-4 left-4 z-20 w-80 p-3.5 shadow-2xl">
+    <Card className="absolute bottom-3 left-3 right-3 sm:right-auto sm:bottom-4 sm:left-4 z-20 w-auto sm:w-80 p-3.5 shadow-2xl">
       <div className="mb-3 flex items-center justify-between border-b border-[var(--border-color)] pb-2">
         <div className="min-w-0">
           <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]">

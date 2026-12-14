@@ -4,8 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { useSimulationStore } from '@/features/cost-simulation/store/useSimulationStore';
 import { CatalogServiceCard } from '@/features/pricing-catalog/molecules/CatalogServiceCard';
 import type { ServiceCategory } from '@/features/pricing-catalog/types/pricing';
+import { AnimatedSelect } from '@/shared/ui/atoms/AnimatedSelect';
 import { Input } from '@/shared/ui/atoms/Input';
-import { Select } from '@/shared/ui/atoms/Select';
 
 const CATEGORIES: ServiceCategory[] = [
   'compute',
@@ -16,7 +16,13 @@ const CATEGORIES: ServiceCategory[] = [
   'messaging',
 ];
 
-export function ServiceCatalogSidebar() {
+interface ServiceCatalogSidebarProps {
+  onNodeAdded?: () => void;
+}
+
+export function ServiceCatalogSidebar({
+  onNodeAdded,
+}: ServiceCatalogSidebarProps) {
   const { t } = useTranslation();
   const catalog = useSimulationStore((s) => s.catalog);
   const addNodeFromCatalog = useSimulationStore((s) => s.addNodeFromCatalog);
@@ -47,7 +53,7 @@ export function ServiceCatalogSidebar() {
   }, [catalog, query, category, provider]);
 
   return (
-    <aside className="flex h-full w-72 shrink-0 flex-col border-r border-[var(--border-color)] bg-[var(--bg-surface)]">
+    <aside className="flex h-full w-full lg:w-72 shrink-0 flex-col lg:border-r border-[var(--border-color)] bg-[var(--bg-surface)]">
       <div className="border-b border-[var(--border-color)] p-3 space-y-2.5">
         <div className="flex items-center justify-between">
           <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]">
@@ -69,31 +75,32 @@ export function ServiceCatalogSidebar() {
         </div>
 
         <div className="grid grid-cols-2 gap-1.5">
-          <Select
+          <AnimatedSelect
             value={category}
-            onChange={(e) => setCategory(e.target.value)}
-            aria-label={t('catalog.allCategories')}
-          >
-            <option value="all">{t('catalog.allCategories')}</option>
-            {CATEGORIES.map((cat) => (
-              <option key={cat} value={cat}>
-                {t(`catalog.categories.${cat}`)}
-              </option>
-            ))}
-          </Select>
+            ariaLabel={t('catalog.allCategories')}
+            onChange={(val) => setCategory(val)}
+            options={[
+              { value: 'all', label: t('catalog.allCategories') },
+              ...CATEGORIES.map((cat) => ({
+                value: cat,
+                label: t(`catalog.categories.${cat}`),
+              })),
+            ]}
+          />
 
-          <Select
+          <AnimatedSelect
             value={provider}
-            onChange={(e) => setProvider(e.target.value)}
-            aria-label={t('catalog.allProviders')}
-          >
-            <option value="all">{t('catalog.allProviders')}</option>
-            {providers.map((prov) => (
-              <option key={prov} value={prov}>
-                {prov}
-              </option>
-            ))}
-          </Select>
+            ariaLabel={t('catalog.allProviders')}
+            align="right"
+            onChange={(val) => setProvider(val)}
+            options={[
+              { value: 'all', label: t('catalog.allProviders') },
+              ...providers.map((prov) => ({
+                value: prov,
+                label: prov,
+              })),
+            ]}
+          />
         </div>
 
         <p className="text-[11px] text-[var(--text-muted)]">
@@ -101,9 +108,9 @@ export function ServiceCatalogSidebar() {
         </p>
       </div>
 
-      <div className="flex-1 overflow-y-auto p-2.5 space-y-2">
+      <div className="flex-1 overflow-y-auto p-3 lg:p-2.5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2 content-start">
         {filtered.length === 0 ? (
-          <p className="py-8 text-center text-xs text-[var(--text-muted)]">
+          <p className="col-span-full py-8 text-center text-xs text-[var(--text-muted)]">
             {t('catalog.empty')}
           </p>
         ) : (
@@ -111,12 +118,13 @@ export function ServiceCatalogSidebar() {
             <CatalogServiceCard
               key={item.id}
               item={item}
-              onAdd={(svc) =>
+              onAdd={(svc) => {
                 addNodeFromCatalog(svc, {
-                  x: 160 + (nodesCount % 4) * 60,
-                  y: 100 + (nodesCount % 4) * 50,
-                })
-              }
+                  x: 140 + (nodesCount % 4) * 55,
+                  y: 100 + (nodesCount % 4) * 45,
+                });
+                onNodeAdded?.();
+              }}
             />
           ))
         )}

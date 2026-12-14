@@ -1,5 +1,5 @@
 import { Handle, Position, type NodeProps } from '@xyflow/react';
-import { AlertTriangle } from 'lucide-react';
+import { AlertTriangle, CheckCircle2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { ArchitectureNode } from '@/features/cost-simulation/data/presets';
 import { useArchitectureCosts } from '@/features/cost-simulation/hooks/useArchitectureCosts';
@@ -16,7 +16,8 @@ export function ServiceNode({ id, data, selected }: NodeProps<ArchitectureNode>)
   const item =
     summary?.item ?? catalog.find((c) => c.id === data.config.catalogId);
 
-  const displayName = data.config.customLabel?.trim() || item?.name || data.config.catalogId;
+  const displayName =
+    data.config.customLabel?.trim() || item?.name || data.config.catalogId;
   const provider = item?.provider ?? 'Cloud';
   const monthlyCost = summary?.monthlyCost ?? 0;
   const totalUnits = summary?.totalUnits ?? 0;
@@ -25,11 +26,11 @@ export function ServiceNode({ id, data, selected }: NodeProps<ArchitectureNode>)
 
   return (
     <div
-      className={`min-w-[225px] max-w-[260px] rounded-xl border-2 bg-[var(--bg-surface)] p-3 shadow-lg transition ${
+      className={`min-w-[235px] max-w-[265px] rounded-xl border bg-[var(--bg-surface)] p-3.5 shadow-lg transition ${
         isBottleneck
-          ? 'border-[var(--danger)] shadow-[0_0_0_2px_color-mix(in_srgb,var(--danger)_25%,transparent)]'
+          ? 'border-[var(--danger)] ring-1 ring-[color-mix(in_oklab,var(--danger)_35%,transparent)]'
           : selected
-            ? 'border-[var(--accent)]'
+            ? 'border-[var(--accent)] ring-1 ring-[color-mix(in_oklab,var(--accent)_35%,transparent)]'
             : 'border-[var(--border-color)]'
       }`}
     >
@@ -41,57 +42,49 @@ export function ServiceNode({ id, data, selected }: NodeProps<ArchitectureNode>)
 
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
-          <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--accent)]">
+          <div className="text-[10px] font-medium uppercase tracking-wider text-[var(--text-muted)]">
             {provider}
           </div>
-          <div className="text-xs font-bold text-[var(--text-primary)] truncate">
+          <div className="mt-0.5 text-xs font-semibold text-[var(--text-primary)] truncate">
             {displayName}
           </div>
         </div>
 
-        {isBottleneck && (
+        {isBottleneck ? (
           <Badge variant="danger" className="shrink-0">
             <AlertTriangle className="h-3 w-3" />
             {t('canvas.bottleneck')}
           </Badge>
+        ) : (
+          <span className="inline-flex items-center gap-1 text-[11px] tabular-nums text-[var(--text-muted)] shrink-0">
+            <CheckCircle2 className="h-3 w-3 text-[var(--success)]" />
+            {sharePct}%
+          </span>
         )}
       </div>
 
-      <div className="mt-2.5 grid grid-cols-3 gap-1.5 rounded-lg border border-[var(--border-color)] bg-[var(--bg-elevated)] p-2 text-center">
-        <div>
-          <div className="text-[9px] uppercase text-[var(--text-muted)]">
-            {t('canvas.monthlyVolume')}
-          </div>
-          <div className="text-xs font-semibold tabular-nums text-[var(--text-primary)]">
-            {formatCompactNumber(totalUnits)}
-          </div>
-        </div>
+      <div className="mt-3 flex items-baseline justify-between">
+        <span className="text-[11px] tabular-nums text-[var(--text-muted)]">
+          {formatCompactNumber(totalUnits)} {t('canvas.monthlyVolume').toLowerCase()}
+        </span>
+        <span
+          className={`text-sm font-bold tabular-nums ${
+            isBottleneck ? 'text-[var(--danger)]' : 'text-[var(--text-primary)]'
+          }`}
+        >
+          {formatUsd(monthlyCost)}
+        </span>
+      </div>
 
-        <div>
-          <div className="text-[9px] uppercase text-[var(--text-muted)]">
-            {t('canvas.monthlyCost')}
-          </div>
-          <div
-            className={`text-xs font-bold tabular-nums ${
-              isBottleneck ? 'text-[var(--danger)]' : 'text-[var(--text-primary)]'
-            }`}
-          >
-            {formatUsd(monthlyCost)}
-          </div>
-        </div>
-
-        <div>
-          <div className="text-[9px] uppercase text-[var(--text-muted)]">
-            {t('canvas.budgetShare')}
-          </div>
-          <div
-            className={`text-xs font-bold tabular-nums ${
-              isBottleneck ? 'text-[var(--warning)]' : 'text-[var(--text-muted)]'
-            }`}
-          >
-            {sharePct}%
-          </div>
-        </div>
+      {/* Visual budget share bar */}
+      <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-[var(--bg-elevated)]">
+        <div
+          className="h-full rounded-full transition-all duration-300"
+          style={{
+            width: `${Math.min(100, Math.max(4, sharePct))}%`,
+            backgroundColor: isBottleneck ? 'var(--danger)' : 'var(--accent)',
+          }}
+        />
       </div>
 
       <Handle

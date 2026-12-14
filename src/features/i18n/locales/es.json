@@ -1,16 +1,149 @@
 {
   "app": {
     "name": "Gökotta",
-    "subtitle": "Sandbox de Costes de Arquitectura"
+    "subtitle": "Sandbox de Costes de Arquitectura",
+    "backToHome": "Inicio"
+  },
+  "landing": {
+    "nav": {
+      "features": "Características",
+      "howItWorks": "Cómo funciona",
+      "presets": "Presets",
+      "openSandbox": "Abrir Sandbox",
+      "menu": "Abrir menú de navegación"
+    },
+    "hero": {
+      "badge": "Local-First • Precios Reales de Cloud e IA",
+      "title": "Deja de enterarte de cuánto cuesta tu arquitectura cuando llega la factura.",
+      "subtitle": "Gökotta te permite simular el coste real de tus servicios cloud, APIs y LLMs de 1k a 500k usuarios antes de escribir código, detectando fugas de presupuesto y márgenes rotos a tiempo.",
+      "primaryCta": "Probar mi Arquitectura Gratis",
+      "secondaryCta": "Ver Presets",
+      "proof1": "Detecta cuellos >45% en segundos",
+      "proof2": "Conoce tu Coste / MAU exacto",
+      "proof3": "Sin registro • 100% local",
+      "previewTitle": "Pruébalo en Vivo",
+      "previewMau": "MAU",
+      "previewCacheLabel": "Caché Redis (65%)",
+      "previewTotal": "Factura Mensual Est.",
+      "previewBottleneck": "Cuello de Botella",
+      "previewHealthy": "Óptimo",
+      "previewSaved": "Activar caché recorta tu factura de Mapas y DB al instante.",
+      "previewSavingBadge": "Ahorra {{amount}}/mes"
+    },
+    "impact": {
+      "eyebrow": "El coste de improvisar",
+      "title": "¿Qué pasa si diseñas a ciegas vs. con Gökotta?",
+      "subtitle": "La mayoría de sustos en la nube no ocurren por mal código, sino por no modelar la economía por usuario antes de escalar.",
+      "withoutTitle": "Sin usar Gökotta",
+      "withoutBadge": "Improvisación y Facturas Sorpresa",
+      "withoutItems": {
+        "oneTitle": "El susto de fin de mes en la factura",
+        "oneDesc": "Descubres que un endpoint de Google Maps, lecturas en Firestore o tokens de GPT-4o se comen el 60% de tus ingresos cuando ya es tarde.",
+        "twoTitle": "Márgenes rotos al salir del Free Tier",
+        "twoDesc": "Tu stack parece gratis con 500 usuarios, pero se vuelve insostenible la semana en que lanzas campaña o entra tráfico real.",
+        "threeTitle": "Debates técnicos basados en intuición",
+        "threeDesc": "El equipo discute días sobre si meter Redis o cambiar de modelo de IA sin números concretos sobre la mesa."
+      },
+      "withTitle": "Usando Gökotta",
+      "withBadge": "Economía de Escala Predecible",
+      "withItems": {
+        "oneTitle": "Detecta el cuello de botella en 10 segundos",
+        "oneDesc": "Cualquier nodo que supere el 45% del presupuesto se ilumina en rojo automáticamente antes de aprovisionar nada.",
+        "twoTitle": "Controla tu Coste por Usuario (ARPU infra)",
+        "twoDesc": "Visualiza dónde se agotan los Free Tiers y proyecta el salto exacto a 1k, 10k, 50k y 100k usuarios activos.",
+        "threeTitle": "Justifica decisiones y exporta a tu RFC",
+        "threeDesc": "Mueve el slider de caché para demostrar el ahorro exacto y copia la tabla en Markdown lista para tu propuesta técnica."
+      },
+      "callout": "Con 50k MAU, añadir un 65% de caché en un solo flujo de Mapas/DB ahorra más de $600/mes antes de lanzar.",
+      "calloutCta": "Calcular mi arquitectura"
+    },
+    "features": {
+      "eyebrow": "Por qué Gökotta",
+      "title": "Todo lo que necesitas para validar la economía de tu stack",
+      "subtitle": "Sin hojas de cálculo, sin registros, sin backend. Fórmulas reales y feedback visual inmediato.",
+      "items": {
+        "canvas": {
+          "title": "Lienzo Visual Interactivo",
+          "description": "Arrastra y conecta Cómputo, Bases de Datos, Mapas, Pagos y LLMs con cálculo mensual por nodo en vivo."
+        },
+        "catalog": {
+          "title": "Catálogo Sincronizado por APIs",
+          "description": "Actualizado semanalmente vía GitHub Actions desde Azure Retail Prices, LiteLLM y tarifas SaaS curadas."
+        },
+        "bottleneck": {
+          "title": "Detección de Cuellos de Botella",
+          "description": "Si un servicio supera el 45% de tu presupuesto total, se marca automáticamente para que optimices a tiempo."
+        },
+        "export": {
+          "title": "Proyección y Exportación Markdown",
+          "description": "Visualiza el coste a 1k, 10k, 50k y 100k MAU y copia una tabla Markdown limpia para tu RFC o README."
+        }
+      }
+    },
+    "howItWorks": {
+      "eyebrow": "Cómo funciona",
+      "title": "De un lienzo en blanco a claridad financiera en 3 pasos",
+      "steps": {
+        "one": {
+          "title": "Elige un preset o arrastra servicios",
+          "description": "Arranca con una arquitectura real (Ride-Hailing, SaaS con IA) o añade servicios desde el catálogo."
+        },
+        "two": {
+          "title": "Simula MAU y Tasa de Caché",
+          "description": "Mueve los sliders de Usuarios Activos y Caché para ver dónde expiran los Free Tiers y cuánto ahorra Redis."
+        },
+        "three": {
+          "title": "Optimiza cuellos de botella y exporta",
+          "description": "Haz clic en cualquier nodo para ajustar operaciones por sesión, eliminar alertas >45% y exportar en Markdown."
+        }
+      }
+    },
+    "presets": {
+      "eyebrow": "Plantillas Zero-Setup",
+      "title": "Prueba una arquitectura real en un clic",
+      "subtitle": "Haz clic en cualquier plantilla para abrirla directamente en el sandbox.",
+      "launchPreset": "Abrir en Sandbox"
+    },
+    "footer": {
+      "ctaTitle": "¿Listo para poner a prueba tu próxima arquitectura?",
+      "ctaSubtitle": "Funciona 100% en tu navegador. Cambia de tema, personaliza colores o alterna EN/ES cuando quieras.",
+      "ctaButton": "Empezar a Simular",
+      "note": "Gökotta — Sandbox Local-First de Costes de Arquitectura",
+      "etymology": "gökotta (s.) — Despertar al amanecer para escuchar el primer canto.",
+      "status": "Local-First • 16 Servicios Cloud e IA",
+      "cols": {
+        "product": "Producto",
+        "presets": "Plantillas",
+        "engine": "Capacidades"
+      },
+      "links": {
+        "sandbox": "Sandbox Interactivo",
+        "impact": "Por qué Simular",
+        "features": "Características",
+        "howItWorks": "Flujo en 3 Pasos",
+        "pricingSync": "Catálogo JSON Sincronizado",
+        "bottleneckRule": "Alerta >45% Bottleneck",
+        "markdownExport": "Exportación Markdown RFC"
+      },
+      "copyright": "Hecho para arquitectos y builders. Sin backend, sin tracking."
+    }
   },
   "topbar": {
     "preset": "Preset de Arquitectura",
-    "mau": "Usuarios Activos Mensuales (MAU)",
+    "mau": "Usuarios (MAU)",
     "cacheHitRate": "Tasa de Caché",
     "estimatedMonthly": "Factura Mensual Est.",
     "arpu": "Coste / MAU",
     "theme": "Tema",
-    "language": "Idioma"
+    "language": "Idioma",
+    "controls": "Controles"
+  },
+  "sandbox": {
+    "tabs": {
+      "canvas": "Lienzo",
+      "catalog": "Catálogo",
+      "projection": "Proyección"
+    }
   },
   "presets": {
     "rideHailing": {
@@ -51,6 +184,14 @@
     "monthlyCost": "Coste Mensual",
     "budgetShare": "% Presupuesto",
     "emptyHint": "Arrastra servicios desde el catálogo izquierdo al lienzo.",
+    "guide": {
+      "toggle": "Guía Rápida",
+      "title": "Guía rápida — 3 cosas que puedes hacer aquí",
+      "step1": "1. Arrastra servicios desde la izquierda (o cambia de Preset arriba)",
+      "step2": "2. Mueve los sliders de MAU y Caché para ver cómo reacciona la factura",
+      "step3": "3. Haz clic en cualquier nodo para ajustar Ops / Sesión y resolver alertas >45%",
+      "dismiss": "Entendido"
+    },
     "inspector": {
       "title": "Configuración del Nodo",
       "customLabel": "Etiqueta Personalizada",
