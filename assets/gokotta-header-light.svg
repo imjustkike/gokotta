@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 240" role="img">
+  <title>Gökotta — Local-First Architecture Cost Sandbox</title>
+  <defs>
+    <radialGradient id="gokotta-light-aura" cx="22%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#d97706" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#fafafa" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="gokotta-light-horizon" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#d97706" stop-opacity="0.1" />
+      <stop offset="50%" stop-color="#d97706" stop-opacity="0.65" />
+      <stop offset="100%" stop-color="#059669" stop-opacity="0.5" />
+    </linearGradient>
+  </defs>
+
+  <style>
+    .wordmark {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-weight: 700;
+      letter-spacing: -2.5px;
+    }
+    .subtitle {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 600;
+      letter-spacing: 2.2px;
+    }
+    .node-label {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 600;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .arc-trace {
+        animation: traceArc 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+      .sun-pulse {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: sunPulse 3.6s ease-in-out infinite;
+      }
+      .flow-dash {
+        animation: flowMove 1.8s linear infinite;
+      }
+      .fade-rise {
+        animation: fadeRise 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+    }
+
+    @keyframes traceArc {
+      from { stroke-dashoffset: 1; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes sunPulse {
+      0%, 100% { transform: scale(1); opacity: 0.92; }
+      50% { transform: scale(1.18); opacity: 1; }
+    }
+    @keyframes flowMove {
+      from { stroke-dashoffset: 24; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes fadeRise {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+
+  <!-- Canvas -->
+  <rect width="880" height="240" rx="16" fill="#fafafa" />
+  <rect x="0.75" y="0.75" width="878.5" height="238.5" rx="15.25" fill="none" stroke="#e4e4e7" stroke-width="1.5" />
+  <rect width="880" height="240" rx="16" fill="url(#gokotta-light-aura)" />
+
+  <!-- Subtle architectural baseline -->
+  <line x1="48" y1="186" x2="832" y2="186" stroke="url(#gokotta-light-horizon)" stroke-width="1" />
+
+  <!-- Container-free Swedish minimalist ö mark -->
+  <g transform="translate(56, 52)">
+    <circle cx="32" cy="14" r="6" fill="#09090b" />
+    <circle class="sun-pulse" cx="58" cy="14" r="6" fill="#d97706" />
+    <path
+      class="arc-trace"
+      d="M 22 52 A 23 23 0 0 1 68 52"
+      pathLength="1"
+      fill="none"
+      stroke="#09090b"
+      stroke-width="9.5"
+      stroke-linecap="butt"
+      stroke-dasharray="1"
+      stroke-dashoffset="0"
+    />
+    <path
+      class="arc-trace"
+      d="M 68 63 A 23 23 0 0 1 22 63"
+      pathLength="1"
+      fill="none"
+      stroke="#09090b"
+      stroke-width="9.5"
+      stroke-linecap="butt"
+      stroke-dasharray="1"
+      stroke-dashoffset="0"
+    />
+  </g>
+
+  <!-- Wordmark & Tagline -->
+  <text x="166" y="118" fill="#09090b" font-size="68" class="wordmark">gökotta</text>
+  <text x="168" y="148" fill="#52525b" font-size="13" class="subtitle fade-rise">LOCAL-FIRST ARCHITECTURE COST SANDBOX</text>
+
+  <!-- Minimalist animated telemetry flow on the right -->
+  <g transform="translate(496, 74)">
+    <g class="fade-rise">
+      <!-- Node 1: MAU -->
+      <rect x="0" y="16" width="86" height="44" rx="10" fill="#ffffff" stroke="#e4e4e7" stroke-width="1.25" />
+      <text x="14" y="34" fill="#52525b" font-size="9" class="node-label">MAU</text>
+      <text x="14" y="50" fill="#09090b" font-size="13" class="node-label">50K</text>
+
+      <!-- Animated connector 1 -->
+      <line x1="90" y1="38" x2="122" y2="38" stroke="#d97706" stroke-width="2" stroke-dasharray="4 4" class="flow-dash" />
+      <path d="M117 34 L123 38 L117 42" fill="none" stroke="#d97706" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+
+      <!-- Node 2: CACHE -->
+      <rect x="128" y="16" width="86" height="44" rx="10" fill="#ffffff" stroke="#e4e4e7" stroke-width="1.25" />
+      <text x="142" y="34" fill="#52525b" font-size="9" class="node-label">CACHE</text>
+      <text x="142" y="50" fill="#059669" font-size="13" class="node-label">65%</text>
+
+      <!-- Animated connector 2 -->
+      <line x1="218" y1="38" x2="250" y2="38" stroke="#d97706" stroke-width="2" stroke-dasharray="4 4" class="flow-dash" />
+      <path d="M245 34 L251 38 L245 42" fill="none" stroke="#d97706" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+
+      <!-- Node 3: BILL -->
+      <rect x="256" y="16" width="90" height="44" rx="10" fill="#f4f4f5" stroke="#d97706" stroke-opacity="0.8" stroke-width="1.25" />
+      <text x="270" y="34" fill="#d97706" font-size="9" class="node-label">EST / MO</text>
+      <text x="270" y="50" fill="#09090b" font-size="13" class="node-label">$4,251</text>
+    </g>
+  </g>
+
+  <!-- Bottom metadata strip -->
+  <text x="56" y="212" fill="#52525b" font-size="11" class="node-label">46 CLOUD &amp; LLM SERVICES  ·  &gt;45% BOTTLENECK ALERTS  ·  ZERO BACKEND</text>
+  <circle cx="806" cy="208" r="3.5" fill="#059669" />
+  <text x="816" y="212" fill="#52525b" font-size="11" class="node-label">MIT</text>
+</svg>

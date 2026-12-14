@@ -1,8 +1,9 @@
-<div align="center">
-  <img src="./public/favicon.svg" alt="Gökotta logo" width="56" height="56" />
-  <h1>Gökotta</h1>
-  <p><strong>Local-First Architecture Cost Sandbox</strong> — Model cloud, third-party API, and LLM unit economics before you ship.</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/gokotta-header-dark.svg">
+  <img src="./assets/gokotta-header-light.svg" width="100%" alt="Gökotta — Local-First Architecture Cost Sandbox">
+</picture>
 
+<div align="center">
   <p>
     <img src="https://img.shields.io/badge/React-19-18181c?style=flat-square&logo=react" alt="React 19" />
     <img src="https://img.shields.io/badge/TypeScript-Strict-18181c?style=flat-square&logo=typescript" alt="TypeScript Strict" />
